@@ -1,0 +1,2596 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>圣诞电子贺卡</title>
+    <!-- Card typefaces (open-licensed): ZCOOL KuaiLe display + LXGW WenKai handwriting
+         for the light gingham cards, Noto Serif SC for the gold-foil collector cards,
+         Great Vibes script + Cormorant Garamond for the English lines. -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaigbscreen.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5.2.5/index.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.2.5/600.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.2.5/900.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes@5.2.5/index.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.2.5/600.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.2.5/700.css" />
+    <style>
+      * { box-sizing: border-box; }
+      :root {
+        --panel: #fffaf0;
+        --ink: #20241f;
+        --muted: #71695c;
+        --line: #eadfc9;
+        --field: #f6eedd;
+        --accent: #c93a36;
+        --gold: #e3a93d;
+        --page-ink: #fff6e3;
+        --page-muted: rgba(255, 240, 214, 0.78);
+        --radius: 22px;
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      /* Festive page backdrop so the card sits on a scene, not a blank sheet:
+         deep pine with a faint plaid weave, falling-snow dots and warm light
+         from the top for Christmas; warm berry-plum with confetti dots for
+         birthdays. The card artwork itself is untouched. */
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        background-color: #0d2b1e;
+        background-image:
+          radial-gradient(1100px 520px at 50% -140px, rgba(255, 196, 96, 0.30), rgba(255, 196, 96, 0) 62%),
+          radial-gradient(760px 560px at 88% 108%, rgba(201, 58, 54, 0.20), rgba(201, 58, 54, 0) 65%),
+          radial-gradient(rgba(255, 250, 238, 0.55) 1.6px, rgba(255, 250, 238, 0) 2.4px),
+          radial-gradient(rgba(227, 169, 61, 0.50) 1.3px, rgba(227, 169, 61, 0) 2.1px),
+          repeating-linear-gradient(90deg, rgba(255, 246, 227, 0.045) 0 54px, rgba(0, 0, 0, 0.10) 54px 108px),
+          repeating-linear-gradient(0deg, rgba(255, 246, 227, 0.04) 0 54px, rgba(0, 0, 0, 0.09) 54px 108px),
+          linear-gradient(180deg, #17452f 0%, #0d2b1e 46%, #081f15 100%);
+        background-size: auto, auto, 150px 150px, 210px 210px, auto, auto, auto;
+        background-position: 0 0, 0 0, 12px 30px, 84px 96px, 0 0, 0 0, 0 0;
+        transition: background-color 0.45s ease;
+      }
+      body[data-mode="birthday"] {
+        background-color: #2c1430;
+        background-image:
+          radial-gradient(1100px 520px at 50% -140px, rgba(255, 183, 197, 0.30), rgba(255, 183, 197, 0) 62%),
+          radial-gradient(760px 560px at 88% 108%, rgba(227, 169, 61, 0.22), rgba(227, 169, 61, 0) 65%),
+          radial-gradient(rgba(255, 214, 224, 0.55) 1.6px, rgba(255, 214, 224, 0) 2.4px),
+          radial-gradient(rgba(255, 209, 102, 0.50) 1.3px, rgba(255, 209, 102, 0) 2.1px),
+          repeating-linear-gradient(90deg, rgba(255, 240, 246, 0.04) 0 54px, rgba(0, 0, 0, 0.10) 54px 108px),
+          repeating-linear-gradient(0deg, rgba(255, 240, 246, 0.035) 0 54px, rgba(0, 0, 0, 0.09) 54px 108px),
+          linear-gradient(180deg, #46204a 0%, #2c1430 46%, #1d0c22 100%);
+      }
+      /* string of warm bulbs along the very top edge */
+      body::before {
+        content: "";
+        position: fixed; left: 0; right: 0; top: 0; height: 26px;
+        z-index: 5; pointer-events: none;
+        background-image:
+          radial-gradient(circle at 50% 15px, #ffd98a 0 4px, rgba(255, 190, 90, 0.45) 7px, rgba(255, 190, 90, 0) 13px),
+          radial-gradient(circle at 50% 15px, #ff9d9d 0 4px, rgba(255, 120, 120, 0.40) 7px, rgba(255, 120, 120, 0) 13px),
+          radial-gradient(circle at 50% 15px, #a8e6c3 0 4px, rgba(120, 220, 170, 0.38) 7px, rgba(120, 220, 170, 0) 13px);
+        background-size: 132px 26px, 132px 26px, 132px 26px;
+        background-position: 6px 0, 50px 0, 94px 0;
+        background-repeat: repeat-x;
+      }
+      body::after {
+        content: "";
+        position: fixed; left: 0; right: 0; top: 0; height: 9px;
+        z-index: 5; pointer-events: none;
+        background-image: radial-gradient(ellipse 34px 12px at 50% -4px, transparent 30px, rgba(255, 246, 227, 0.35) 31px, rgba(255, 246, 227, 0.35) 32.5px, transparent 34px);
+        background-size: 44px 9px;
+        background-repeat: repeat-x;
+      }
+      button, input, textarea { font: inherit; }
+      button { cursor: pointer; min-height: 44px; }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 40px 18px 44px;
+        display: grid;
+        grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+        gap: 36px;
+        align-items: start;
+      }
+      .preview-col { position: sticky; top: 22px; }
+      .card-stage { transform: rotate(-0.6deg); }
+      #card {
+        display: block; width: 100%; height: auto; cursor: pointer;
+        filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.45)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+        -webkit-tap-highlight-color: transparent;
+      }
+      #card:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; border-radius: 26px; }
+      .actions { display: flex; gap: 10px; margin-top: 18px; }
+      .btn-primary {
+        flex: 1.35;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #d84a42, #b92f2b);
+        color: #fff8ec;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        font-weight: 700;
+        font-size: 16px;
+        padding: 14px 16px;
+        min-height: 54px;
+      }
+      .btn-primary:active { transform: translateY(1px); }
+      .btn-primary:disabled { opacity: 0.55; }
+      .btn-ghost {
+        flex: 1;
+        border: 1px solid rgba(255, 240, 214, 0.45);
+        border-radius: 999px;
+        background: rgba(255, 250, 240, 0.94);
+        color: var(--ink);
+        padding: 14px 14px;
+        min-height: 54px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .panel .btn-ghost, .sheet .btn-ghost { border-color: #d9c8a3; background: #fffdf7; }
+      .btn-link {
+        width: 100%;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #f2c14e, #e3a93d);
+        color: #3a2a08;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        font-weight: 800;
+        font-size: 16.5px;
+        padding: 15px 16px;
+        min-height: 56px;
+        margin-top: 10px;
+      }
+      .btn-link:active { transform: translateY(1px); }
+      .panel .btn-link { margin-top: 0; }
+      .dl-note { color: var(--page-muted); font-size: 13px; text-align: center; margin: 11px 0 0; line-height: 1.55; }
+      /* recipient view: opened from a generated card link — card only, no editor */
+      .recipient-head { display: none; text-align: center; margin-bottom: 20px; }
+      .recipient-head .recipient-title { font-size: 34px; margin: 8px 0 6px; }
+      .recipient-head p { color: var(--page-muted); margin: 0; font-size: 15px; line-height: 1.6; }
+      body.recipient .recipient-head { display: block; }
+      body.recipient .editor-col, body.recipient .template-picker, body.recipient .js-link, body.recipient .dl-note { display: none; }
+      body.recipient .wrap { grid-template-columns: minmax(0, 470px); justify-content: center; }
+      body.recipient .preview-col { position: static; }
+      .recipient-only { display: none; }
+      body.recipient .recipient-only { display: inline-block; }
+      /* generated-link sheet */
+      .link-box {
+        width: 100%; border: 1px solid #d9c8a3; border-radius: 14px;
+        background: #fffdf7; color: var(--ink);
+        padding: 12px 14px; font-size: 13.5px; line-height: 1.55;
+        min-height: 76px; resize: none; word-break: break-all; text-align: left;
+      }
+      .photo-warn {
+        display: none; text-align: left; font-size: 14px; line-height: 1.6;
+        background: #fdf0d5; border: 1px solid #ecd29a; color: #6b4e10;
+        border-radius: 14px; padding: 12px 14px; margin: 12px 0 0;
+      }
+      .photo-warn.show { display: block; }
+      .copy-row { text-align: center; margin-top: 4px; }
+      .link-btn { border: 0; background: none; color: var(--page-ink); font-size: 14px; padding: 9px 10px; min-height: 42px; text-decoration: underline; text-underline-offset: 3px; }
+
+      .mono { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: 0.32em; font-size: 15px; color: var(--gold); }
+      h1 { color: var(--page-ink); text-shadow: 0 3px 18px rgba(0, 0, 0, 0.35); font-family: "ZCOOL KuaiLe", "Yuanti SC", "YouYuan", "PingFang SC", sans-serif; font-size: 44px; line-height: 1.28; margin: 10px 0 8px; letter-spacing: 0.02em; font-weight: 400; }
+      .lede { color: var(--page-muted); margin: 0 0 22px; font-size: 15.5px; line-height: 1.65; }
+      .panel { background: var(--panel); border: 1px solid rgba(227, 169, 61, 0.45); border-radius: var(--radius); padding: 22px 22px 6px; box-shadow: 0 26px 50px rgba(0, 0, 0, 0.38); }
+      .group { margin-bottom: 22px; }
+      .group > .label { display: block; font-size: 13px; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+      .segmented { display: grid; grid-template-columns: 1fr 1fr; background: var(--field); border-radius: 999px; padding: 4px; gap: 4px; }
+      .segmented button { border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 16px; font-weight: 700; padding: 11px 8px; min-height: 48px; }
+      .segmented button[aria-pressed="true"] { background: #17452f; color: #fff6e3; }
+      body[data-mode="birthday"] .segmented button[aria-pressed="true"] { background: #5b2a5e; }
+      .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .swatch { border: 2px solid transparent; border-radius: 16px; background: var(--field); color: var(--ink); padding: 8px; text-align: left; min-height: 44px; }
+      .swatch .chip { display: block; height: 46px; border-radius: 10px; margin-bottom: 7px; }
+      .swatch .name { font-size: 14px; font-weight: 700; padding-left: 2px; }
+      .swatch[aria-pressed="true"] { border-color: var(--accent); background: #fffdf7; }
+
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 7px; }
+      .two .field { min-width: 0; }
+      .field input[type="text"], .field input[type="date"], .field textarea {
+        width: 100%; border: 1px solid transparent; border-radius: 14px;
+        background: var(--field); color: var(--ink);
+        padding: 12px 14px; font-size: 16px; min-height: 50px; outline: none;
+      }
+      .field textarea { min-height: 100px; line-height: 1.7; resize: vertical; }
+      /* what the customer types is set in the card's handwriting face, as a live sample */
+      #toInput, #fromInput, #ageInput, #msgInput {
+        font-family: "LXGW WenKai Screen", "Kaiti SC", "STKaiti", "KaiTi", "PingFang SC", serif;
+        font-size: 18px;
+      }
+      .field input:focus, .field textarea:focus { border-color: var(--gold); background: #fffdf7; }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .chip-btn { border: 0; background: var(--field); color: var(--muted); border-radius: 999px; padding: 8px 15px; font-size: 13.5px; min-height: 40px; }
+      .chip-btn[aria-pressed="true"] { color: #fff6e3; background: #17452f; font-weight: 700; }
+      body[data-mode="birthday"] .chip-btn[aria-pressed="true"] { background: #5b2a5e; }
+      .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .shuffle { border: 0; background: none; color: var(--ink); font-size: 14px; font-weight: 700; padding: 8px 4px; min-height: 42px; }
+      .photo-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .photo-btn {
+        display: inline-flex; align-items: center;
+        border: 1.5px dashed #c9b48a; border-radius: 14px;
+        padding: 12px 18px; min-height: 50px; font-size: 15px; font-weight: 600;
+        cursor: pointer; color: var(--ink); background: #fffdf7;
+      }
+      .photo-hint { color: var(--muted); font-size: 13px; }
+      #removePhoto { display: none; flex: none; min-height: 50px; }
+      .birthday-only { display: none; }
+      body[data-mode="birthday"] .birthday-only { display: block; }
+      body[data-mode="birthday"] .two.birthday-only { display: grid; }
+      .date-hint { color: var(--muted); font-size: 13px; margin: 9px 0 0; line-height: 1.55; }
+      #clearDate { display: none; }
+
+      .template-picker { margin-top: 22px; }
+      .template-picker .picker-label { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+      .template-picker .picker-label b { font-size: 15px; color: var(--page-ink); }
+      .template-picker .picker-label span { font-size: 12.5px; color: var(--page-muted); }
+      .templates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .template-btn { border: 2px solid transparent; border-radius: 16px; background: var(--panel); padding: 7px 7px 9px; text-align: center; min-height: 44px; box-shadow: 0 14px 28px rgba(0,0,0,0.30); }
+      .template-btn canvas { display: block; width: 100%; height: auto; border-radius: 10px; background: #ececea; }
+      .template-btn .t-name { display: block; font-size: 13.5px; font-weight: 700; margin-top: 7px; }
+      .template-btn .t-desc { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+      .template-btn[aria-pressed="true"] { border-color: var(--gold); }
+
+      /* result sheet */
+      .sheet-mask {
+        position: fixed; inset: 0; z-index: 40;
+        background: rgba(20, 24, 29, 0.55);
+        display: none; align-items: flex-end; justify-content: center;
+      }
+      .sheet-mask.show { display: flex; }
+      .sheet {
+        background: var(--panel); width: 100%; max-width: 520px;
+        border-radius: 26px 26px 0 0;
+        padding: 20px 20px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        max-height: 92dvh; overflow-y: auto;
+        text-align: center;
+      }
+      @media (min-width: 640px) {
+        .sheet-mask { align-items: center; padding: 20px; }
+        .sheet { border-radius: 26px; }
+      }
+      .sheet h2 { font-family: "ZCOOL KuaiLe", "Yuanti SC", "PingFang SC", sans-serif; font-weight: 400; margin: 2px 0 6px; font-size: 25px; letter-spacing: 0.03em; }
+      .sheet .how { color: var(--muted); font-size: 14.5px; line-height: 1.6; margin: 0 0 14px; }
+      .sheet .how b { color: var(--ink); }
+      .sheet img.result {
+        display: block; width: min(100%, 340px); height: auto;
+        margin: 0 auto; border-radius: 18px;
+        box-shadow: 0 14px 36px rgba(20,24,29,0.2);
+        -webkit-touch-callout: default;
+      }
+      .sheet .actions { margin-top: 16px; }
+      .progress { height: 8px; background: var(--field); border-radius: 999px; overflow: hidden; margin: 18px 0 6px; }
+      .progress i { display: block; height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.15s; }
+      .toast {
+        position: fixed; left: 50%;
+        bottom: calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px);
+        background: #fff6e3; color: #20301f;
+        padding: 11px 20px; border-radius: 999px;
+        font-size: 14.5px; font-weight: 600;
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.25s, transform 0.25s;
+        z-index: 60; max-width: calc(100vw - 40px); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      @media (max-width: 820px) {
+        .wrap { grid-template-columns: 1fr; gap: 24px; padding-top: 18px; }
+        .preview-col { position: static; max-width: 440px; margin: 0 auto; width: 100%; }
+        h1 { font-size: 36px; }
+        .panel { padding: 18px 16px 4px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .toast, .progress i { transition: none; } .card-stage { transform: none; } }
+    </style>
+  </head>
+  <body data-mode="christmas">
+    <main class="wrap">
+      <section class="preview-col" aria-label="贺卡预览">
+        <div class="recipient-head">
+          <span class="mono">FOR YOU</span>
+          <h1 class="recipient-title" id="recipientTitle">给你准备了一份惊喜</h1>
+          <p id="recipientSub">点一下贺卡，翻开看看</p>
+        </div>
+        <div class="card-stage">
+          <canvas id="card" width="864" height="1152" tabindex="0" role="button" aria-label="贺卡封面，点一下翻开"></canvas>
+        </div>
+        <div class="actions">
+          <button class="btn-primary js-gif" type="button">保存动图 GIF</button>
+          <button class="btn-ghost js-png" type="button">保存静态图</button>
+        </div>
+        <button class="btn-link js-link" type="button">生成专属链接发给 TA</button>
+        <p class="dl-note">点一下贺卡就能翻页。生成链接发给 TA，对方点开直接看这张贺卡；保存的动图也会自己翻开，保存后<b>长按图片</b>选「保存到照片」即可存进相册。</p>
+        <div class="copy-row">
+          <button class="link-btn" id="flipBtn" type="button">翻开看看</button>
+          <button class="link-btn js-copy" type="button">复制祝福语</button>
+          <button class="link-btn recipient-only" id="makeOwnBtn" type="button">我也做一张</button>
+        </div>
+        <div class="template-picker">
+          <div class="picker-label"><b>选一种形式</b><span>9 款，封面和内页都不一样</span></div>
+          <div class="templates" id="templates" role="group" aria-label="选择贺卡形式"></div>
+        </div>
+      </section>
+
+      <section class="editor-col" aria-label="编辑贺卡">
+        <span class="mono">FOR SOMEONE YOU LIKE</span>
+        <h1 id="headline">给 TA 准备一份<br />圣诞惊喜</h1>
+        <p class="lede">9 种形式任选：经典翻页、信封、拍立得、海报、水晶球、礼盒，还有深色金边的典藏款松林金、酒红夜、雪松金。封面点开是祝福，生成专属链接发给 TA，对方点开直接看贺卡；也可以存成动图发，动图里也会自己翻开。圣诞、生日都能做，生日还能加上日期和年龄。</p>
+
+        <div class="panel">
+          <div class="group">
+            <span class="label">节日</span>
+            <div class="segmented" role="group" aria-label="选择节日">
+              <button type="button" id="modeChristmas" aria-pressed="true">圣诞节</button>
+              <button type="button" id="modeBirthday" aria-pressed="false">生日</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <span class="label">格纹配色</span>
+            <div class="swatches" id="swatches"></div>
+          </div>
+
+          <div class="group">
+            <span class="label">写给谁</span>
+            <div class="two">
+              <div class="field">
+                <label for="toInput">收件人</label>
+                <input type="text" id="toInput" maxlength="12" placeholder="如：小满" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="fromInput">署名</label>
+                <input type="text" id="fromInput" maxlength="12" placeholder="如：阿森" autocomplete="off" />
+              </div>
+            </div>
+            <div class="two birthday-only">
+              <div class="field">
+                <label for="ageInput">年龄（可选）</label>
+                <input type="text" id="ageInput" maxlength="3" inputmode="numeric" placeholder="如：18" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="dateInput">生日日期（可选）</label>
+                <input type="date" id="dateInput" aria-label="生日日期（可选）" autocomplete="off" />
+              </div>
+            </div>
+            <div class="field birthday-only">
+              <label>日期显示方式</label>
+              <div class="chips" id="dateFormatChips" style="margin-top:0">
+                <button type="button" class="chip-btn" data-date-format="md" aria-pressed="true">只显示月日</button>
+                <button type="button" class="chip-btn" data-date-format="ymd" aria-pressed="false">显示年月日</button>
+                <button type="button" class="chip-btn" data-date-format="mdw" aria-pressed="false">月日加星期</button>
+                <button type="button" class="chip-btn" id="clearDate">清除日期</button>
+              </div>
+              <p class="date-hint">选好日期后，它会印在封面和内页上，保存的动图和静态图也带日期；不填就不显示。</p>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="row-between">
+              <span class="label" style="margin-bottom:0">祝福语</span>
+              <button class="shuffle" type="button" id="shuffleBtn">换一句 ↻</button>
+            </div>
+            <div class="field" style="margin-top:10px">
+              <textarea id="msgInput" maxlength="120" aria-label="祝福语"></textarea>
+            </div>
+            <div class="chips" id="presetChips"></div>
+          </div>
+
+          <div class="group">
+            <span class="label">照片（可选）</span>
+            <div class="photo-row">
+              <label class="photo-btn" for="photoInput" id="photoLabel">＋ 添加一张照片</label>
+              <input type="file" id="photoInput" accept="image/*" hidden />
+              <button class="btn-ghost" type="button" id="removePhoto">移除照片</button>
+              <span class="photo-hint">照片会放进内页，典藏款会放进拱形框里。照片带不进链接，带照片请保存动图发送</span>
+            </div>
+          </div>
+
+          <div style="margin:4px 0 12px">
+            <button class="btn-link js-link" type="button">生成专属链接发给 TA</button>
+          </div>
+          <div class="actions" style="margin:0 0 20px">
+            <button class="btn-primary js-gif" type="button">保存动图 GIF</button>
+            <button class="btn-ghost js-png" type="button">保存静态图</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="sheet-mask" id="sheetMask" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet">
+        <h2 id="sheetTitle">动图做好啦</h2>
+        <p class="how" id="sheetHow"><b>长按下面的图片</b>，选「保存到照片」就能存进相册；也可以点下面的按钮保存。</p>
+        <img class="result" id="resultImg" alt="做好的贺卡" />
+        <div class="progress" id="progressBox" style="display:none"><i id="progressBar"></i></div>
+        <div class="actions" id="sheetActions">
+          <button class="btn-primary" type="button" id="shareBtn">保存到相册 / 分享</button>
+          <button class="btn-ghost" type="button" id="closeSheet">关 闭</button>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-mask" id="linkMask" role="dialog" aria-modal="true" aria-labelledby="linkTitle">
+      <div class="sheet">
+        <h2 id="linkTitle">专属链接做好啦</h2>
+        <p class="how" id="linkHow">把链接复制发给 TA，对方点开直接看到这张贺卡，点一下就能翻开，不用填任何东西。</p>
+        <textarea class="link-box" id="linkBox" readonly aria-label="生成的贺卡链接"></textarea>
+        <p class="photo-warn" id="photoWarn">这张贺卡带了照片，照片没法放进链接里：对方用链接打开看到的是<b>没有照片</b>的版本。想让 TA 看到照片，请关掉这里，点「保存动图 GIF」把动图发过去。</p>
+        <div class="actions">
+          <button class="btn-primary" type="button" id="copyLinkBtn">复制链接</button>
+          <button class="btn-ghost" type="button" id="previewLinkBtn">预览对方看到的样子</button>
+        </div>
+        <div class="copy-row">
+          <button class="link-btn" type="button" id="closeLink" style="color:var(--muted)">关 闭</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      "use strict";
+      var W = 1080, H = 1440, LOOP = 3; // seconds per animation loop
+      /* Card type system. Light gingham cards: playful display title + handwritten
+         message/names. Gold-foil collector cards: serif throughout. English lines
+         are script or letterspaced serif, never monospace. System fallbacks keep
+         the same character (rounded / kaiti / songti) if a webfont cannot load. */
+      var F_DISPLAY = "'ZCOOL KuaiLe', 'Yuanti SC', 'YouYuan', 'PingFang SC', sans-serif";
+      var F_HAND = "'LXGW WenKai Screen', 'Kaiti SC', 'STKaiti', 'KaiTi', 'PingFang SC', serif";
+      var F_SERIF = "'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif";
+      var F_SCRIPT = "'Great Vibes', 'Snell Roundhand', 'Segoe Script', cursive";
+      var F_LATIN = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
+      var canvas = document.getElementById("card");
+      var ctx = canvas.getContext("2d");
+
+      /* Palettes: light gingham + bow/candy accents, after the reference card site */
+      var PALETTES = {
+        christmas: [
+          { name: "糖果红白", base: "#ffe3d3", band: "rgba(214,69,65,0.30)", ink: "#1c2430", sub: "#96604f", accent: "#d64541", accent2: "#2e7d52", motif: "#2e7d52", motif2: "#3d9968", gold: "#e9a13b", navy: "#22355e", deep: "#b23a36", card1: "#fff0dd", card2: "#ffd3b3", dot: "rgba(214,69,65,0.16)" },
+          { name: "松绿蝴蝶结", base: "#dff2dc", band: "rgba(46,125,82,0.28)", ink: "#1c2a22", sub: "#4f7260", accent: "#2e7d52", accent2: "#d64541", motif: "#256b45", motif2: "#35915e", gold: "#e9a13b", navy: "#22355e", deep: "#1e6b45", card1: "#eef8e2", card2: "#c4e9c0", dot: "rgba(46,125,82,0.16)" },
+          { name: "蓝格星夜", base: "#dbe9ff", band: "rgba(63,110,201,0.30)", ink: "#1d2a47", sub: "#54688c", accent: "#2b59c3", accent2: "#d64541", motif: "#2e7d52", motif2: "#3d9968", gold: "#e9a13b", navy: "#22355e", deep: "#274b8f", card1: "#e9f1ff", card2: "#bcd4fa", dot: "rgba(63,110,201,0.17)" }
+        ],
+        birthday: [
+          { name: "蓝格纹", base: "#dbe9ff", band: "rgba(63,110,201,0.30)", ink: "#1d2a47", sub: "#54688c", accent: "#2b59c3", accent2: "#e58bb5", motif: "#3f6ec9", motif2: "#7aa2e0", gold: "#e9a13b", navy: "#22355e", deep: "#2b59c3", card1: "#eaf2ff", card2: "#bfd7fb", dot: "rgba(63,110,201,0.17)" },
+          { name: "蜜桃粉", base: "#ffe0e6", band: "rgba(224,90,122,0.28)", ink: "#3a2430", sub: "#966274", accent: "#e05a7a", accent2: "#e9a13b", motif: "#e58bb5", motif2: "#efa9c4", gold: "#e9a13b", navy: "#22355e", deep: "#c94f72", card1: "#fff0e8", card2: "#ffc9d6", dot: "rgba(224,90,122,0.16)" },
+          { name: "薄荷绿", base: "#d9f4e4", band: "rgba(31,157,116,0.27)", ink: "#17352a", sub: "#4d7a68", accent: "#1f9d74", accent2: "#ef7d6b", motif: "#2bb38a", motif2: "#6fceac", gold: "#e9a13b", navy: "#22355e", deep: "#14805f", card1: "#ecf9e8", card2: "#bcecd2", dot: "rgba(31,157,116,0.16)" }
+        ]
+      };
+      var PRESETS = {
+        christmas: [
+          "愿这个冬天，有人陪你看雪，有热饮暖手，有好事发生。圣诞快乐！",
+          "把所有的好运都装进袜子里，挂在你的床头。愿你岁岁平安，事事顺心。",
+          "铃铛响起的时候，愿你的愿望也被听见。愿你被爱包围，温暖常伴。",
+          "雪落无声，祝福有声。愿新的一年，你想要的都得到，得不到的都释怀。"
+        ],
+        birthday: [
+          "愿新的一岁，所得皆所愿，所行化坦途。生日快乐！",
+          "又长大一岁啦，愿你眼里有光，心里有梦，身边有爱。",
+          "把蛋糕分你一半，把好运全给你。愿这一岁平安喜乐，万事胜意。",
+          "愿你像星星一样，有棱有角，还会发光。生日快乐！"
+        ]
+      };
+      var state = { mode: "christmas", style: 0, template: "classic", face: "cover", to: "", from: "", age: "", date: "", dateFormat: "md", msg: PRESETS.christmas[0], photo: null };
+
+      /* birthday date, printed on the card when set (birthday mode only) */
+      var MONTHS_EN = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+      var MONTHS_EN_FULL = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+      function dateParts() {
+        if (state.mode !== "birthday" || !state.date) return null;
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(state.date);
+        if (!m) return null;
+        var y = +m[1], mo = +m[2], d = +m[3];
+        if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+        return { y: y, mo: mo, d: d };
+      }
+      function hasDate() { return !!dateParts(); }
+      function dateText() {
+        var p = dateParts();
+        if (!p) return "";
+        if (state.dateFormat === "ymd") return p.y + "年" + p.mo + "月" + p.d + "日";
+        if (state.dateFormat === "mdw") {
+          var wk = ["日", "一", "二", "三", "四", "五", "六"][new Date(p.y, p.mo - 1, p.d).getDay()];
+          return p.mo + "月" + p.d + "日 · 星期" + wk;
+        }
+        return p.mo + "月" + p.d + "日";
+      }
+      function dateMono() {
+        var p = dateParts();
+        if (!p) return "";
+        return MONTHS_EN[p.mo - 1] + " " + p.d + (state.dateFormat === "ymd" ? ", " + p.y : "");
+      }
+      function dateMonoFull() {
+        var p = dateParts();
+        if (!p) return "";
+        return MONTHS_EN_FULL[p.mo - 1] + " " + p.d + (state.dateFormat === "ymd" ? ", " + p.y : "");
+      }
+      function dateShort() {
+        var p = dateParts();
+        if (!p) return "";
+        return (state.dateFormat === "ymd" ? p.y + "." : "") + p.mo + "." + p.d;
+      }
+      /* set ctx.font, shrinking until the text fits maxW; returns the size used */
+      function fitFont(text, base, weight, family, maxW) {
+        var size = base;
+        ctx.font = weight + " " + size + "px " + family;
+        while (size > 22 && ctx.measureText(text).width > maxW) {
+          size -= 2;
+          ctx.font = weight + " " + size + "px " + family;
+        }
+        return size;
+      }
+
+      /* deterministic flakes / confetti, tiled vertically so the GIF loops seamlessly */
+      function mulberry(seed) {
+        return function () {
+          seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+          var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      var FLAKES = [], CONFETTI = [];
+      (function () {
+        var r1 = mulberry(20261225), i;
+        for (i = 0; i < 34; i++) FLAKES.push({ x: 90 + r1() * 900, y: r1(), r: 3 + r1() * 6, sway: r1() * 6.28, a: 0.35 + r1() * 0.55 });
+        var cols = ["#e58bb5", "#f2c14e", "#45b8a0", "#ef7d6b", "#7aa2e0", "#d64541"];
+        var r2 = mulberry(77);
+        for (i = 0; i < 36; i++) CONFETTI.push({ x: 90 + r2() * 900, y: r2(), w: 10 + r2() * 10, rot: r2() * 6.28, c: cols[i % cols.length] });
+      })();
+
+      function rr(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+      function star(cx, cy, r, rot) {
+        ctx.beginPath();
+        for (var i = 0; i < 10; i++) {
+          var rad = i % 2 === 0 ? r : r * 0.46;
+          var a = rot + (i * Math.PI) / 5 - Math.PI / 2;
+          var x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      }
+      function sparkle(cx, cy, r) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r);
+        ctx.quadraticCurveTo(cx, cy, cx + r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy + r);
+        ctx.quadraticCurveTo(cx, cy, cx - r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy - r);
+        ctx.closePath();
+      }
+      function spaced(text, x, y, spacing) {
+        var widths = [], total = 0, i;
+        for (i = 0; i < text.length; i++) { var w = ctx.measureText(text[i]).width; widths.push(w); total += w + spacing; }
+        total -= spacing;
+        var cx = x - total / 2, prev = ctx.textAlign;
+        ctx.textAlign = "left";
+        for (i = 0; i < text.length; i++) { ctx.fillText(text[i], cx, y); cx += widths[i] + spacing; }
+        ctx.textAlign = prev;
+      }
+      /* ribbon bow, the reference site's signature motif */
+      function bow(cx, cy, s, color, rot) {
+        ctx.save();
+        ctx.translate(cx, cy); ctx.rotate(rot || 0);
+        ctx.strokeStyle = color; ctx.lineWidth = 9 * s; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        [-1, 1].forEach(function (d) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(d * 34 * s, -34 * s, d * 74 * s, -26 * s, d * 72 * s, 2 * s);
+          ctx.bezierCurveTo(d * 70 * s, 30 * s, d * 32 * s, 30 * s, 0, 4 * s);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(d * 6 * s, 8 * s);
+          ctx.quadraticCurveTo(d * 30 * s, 44 * s, d * 24 * s, 74 * s);
+          ctx.stroke();
+        });
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(0, 2 * s, 11 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      function candyCane(cx, cy, s, rot, ph, color) {
+        ctx.save();
+        ctx.translate(cx, cy); ctx.rotate(rot);
+        ctx.lineCap = "round";
+        function path() {
+          ctx.beginPath();
+          ctx.moveTo(0, 150 * s);
+          ctx.lineTo(0, -60 * s);
+          ctx.arc(42 * s, -60 * s, 42 * s, Math.PI, 0, false);
+          ctx.lineTo(84 * s, -18 * s);
+        }
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 40 * s; path(); ctx.stroke();
+        ctx.strokeStyle = color; ctx.lineWidth = 40 * s;
+        ctx.lineCap = "butt";
+        ctx.setLineDash([30 * s, 30 * s]);
+        ctx.lineDashOffset = -ph * 60 * s;
+        path(); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+      function gift(cx, cy, w, h, boxColor, ribbonColor, bounce) {
+        var y = cy + bounce;
+        ctx.fillStyle = "rgba(20,24,29,0.10)";
+        ctx.beginPath(); ctx.ellipse(cx, cy + h / 2 + 12, w * 0.52, 13, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = boxColor;
+        rr(cx - w / 2, y - h / 2, w, h, 12); ctx.fill();
+        ctx.fillStyle = ribbonColor;
+        ctx.fillRect(cx - 11, y - h / 2, 22, h);
+        rr(cx - w / 2 - 9, y - h / 2 - 26, w + 18, 34, 10); ctx.fillStyle = boxColor; ctx.fill();
+        ctx.fillStyle = ribbonColor;
+        ctx.fillRect(cx - 11, y - h / 2 - 26, 22, 34);
+        bow(cx, y - h / 2 - 40, 0.55, ribbonColor, 0);
+      }
+
+      /* ---------- animated motifs (ph = loop phase 0..1) ---------- */
+      function drawTreeScene(p, ph) {
+        var cx = W / 2, top = 215;
+        var sway = Math.sin(ph * Math.PI * 2) * 0.02;
+        candyCane(215, 470, 0.92, -0.16 + sway, ph, p.accent2 === "#2e7d52" ? "#d64541" : p.accent2);
+        candyCane(790, 470, 0.92, 0.16 - sway, ph, p.accent2 === "#2e7d52" ? "#d64541" : p.accent2);
+        ctx.save();
+        ctx.translate(cx, 620); ctx.rotate(sway); ctx.translate(-cx, -620);
+        ctx.fillStyle = "#8a5a36";
+        rr(cx - 22, top + 352, 44, 62, 8); ctx.fill();
+        var layers = [
+          { w: 235, y: top + 26, h: 185 },
+          { w: 330, y: top + 128, h: 200 },
+          { w: 430, y: top + 238, h: 215 }
+        ];
+        layers.forEach(function (L, idx) {
+          ctx.fillStyle = idx % 2 ? p.motif : p.motif2;
+          ctx.beginPath();
+          ctx.moveTo(cx, L.y);
+          ctx.quadraticCurveTo(cx + L.w * 0.56, L.y + L.h * 0.6, cx + L.w / 2, L.y + L.h);
+          var n = 6, i;
+          for (i = 1; i <= n; i++) {
+            var x = cx + L.w / 2 - (i / n) * L.w;
+            ctx.quadraticCurveTo(x + L.w / n / 2, L.y + L.h + 26, x, L.y + L.h);
+          }
+          ctx.quadraticCurveTo(cx - L.w * 0.56, L.y + L.h * 0.6, cx, L.y);
+          ctx.fill();
+        });
+        /* blinking string lights */
+        var rnd = mulberry(42), i;
+        var lightCols = ["#ffd166", "#ff8fa3", "#ffffff", "#8be0c8"];
+        for (i = 0; i < 30; i++) {
+          var t = rnd();
+          var y = top + 95 + t * 330;
+          var half = 34 + t * 150;
+          var x = cx + (rnd() * 2 - 1) * half;
+          var tw = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(ph * Math.PI * 4 + i * 1.7));
+          ctx.globalAlpha = tw;
+          ctx.fillStyle = lightCols[i % 4];
+          ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = tw * 0.35;
+          ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        /* top star, pulsing */
+        var pulse = 1 + 0.14 * Math.sin(ph * Math.PI * 4);
+        ctx.fillStyle = p.gold;
+        star(cx, top - 6, 44 * pulse, Math.sin(ph * Math.PI * 2) * 0.12); ctx.fill();
+        ctx.globalAlpha = 0.4 + 0.3 * Math.sin(ph * Math.PI * 4);
+        sparkle(cx, top - 6, 74 * pulse); ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.restore();
+        gift(cx - 245, 622, 118, 96, p.accent, "#ffffff", Math.abs(Math.sin(ph * Math.PI * 2)) * -12);
+        gift(cx + 248, 630, 100, 82, p.navy, p.gold, Math.abs(Math.sin(ph * Math.PI * 2 + 1.4)) * -10);
+      }
+      function drawCakeScene(p, ph) {
+        var cx = W / 2, baseY = 618;
+        /* balloons bobbing */
+        [[cx - 315, 330, 92, p.accent2, 0], [cx + 318, 310, 100, p.accent, 2.1], [cx + 250, 470, 66, p.gold, 4.0]].forEach(function (b) {
+          var bob = Math.sin(ph * Math.PI * 2 + b[4]) * 16;
+          var x = b[0], y = b[1] + bob, r = b[2];
+          ctx.strokeStyle = "rgba(20,24,29,0.35)"; ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(x, y + r * 1.14);
+          ctx.bezierCurveTo(x - 26, y + r + 70, x + 30, y + r + 120, cx + (x > cx ? 120 : -120), baseY - 40);
+          ctx.stroke();
+          ctx.fillStyle = b[3];
+          ctx.beginPath(); ctx.ellipse(x, y, r * 0.86, r, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(x - 12, y + r * 1.0); ctx.lineTo(x + 12, y + r * 1.0); ctx.lineTo(x, y + r * 1.13);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.5)";
+          ctx.beginPath(); ctx.ellipse(x - r * 0.34, y - r * 0.4, r * 0.17, r * 0.32, -0.5, 0, Math.PI * 2); ctx.fill();
+        });
+        /* candles with flickering flames */
+        [-110, 0, 110].forEach(function (dx, i) {
+          var x = cx + dx, topY = baseY - 292;
+          ctx.fillStyle = i === 1 ? p.accent2 : p.accent;
+          rr(x - 12, topY, 24, 84, 7); ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.7)";
+          for (var s = 0; s < 3; s++) ctx.fillRect(x - 12, topY + 15 + s * 26, 24, 8);
+          var fl = 1 + 0.22 * Math.sin(ph * Math.PI * 6 + i * 2.2);
+          var fy = topY - 30;
+          ctx.fillStyle = "rgba(255,190,80,0.35)";
+          ctx.beginPath(); ctx.arc(x, fy, 34 * fl, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffb84d";
+          ctx.beginPath();
+          ctx.moveTo(x + Math.sin(ph * Math.PI * 6 + i) * 4, fy - 27 * fl);
+          ctx.quadraticCurveTo(x + 14, fy + 3, x, fy + 16);
+          ctx.quadraticCurveTo(x - 14, fy + 3, x + Math.sin(ph * Math.PI * 6 + i) * 4, fy - 27 * fl);
+          ctx.fill();
+        });
+        function layer(w, y, h, color) {
+          ctx.fillStyle = color;
+          rr(cx - w / 2, y, w, h, 18); ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.moveTo(cx - w / 2, y + 6);
+          ctx.lineTo(cx + w / 2, y + 6);
+          ctx.lineTo(cx + w / 2, y + 30);
+          var n = Math.floor(w / 54), i;
+          for (i = n; i >= 0; i--) {
+            var x = cx - w / 2 + (i / n) * w;
+            ctx.quadraticCurveTo(x + w / n / 2, y + 30 + (i % 2 ? 28 : 8), x, y + 30);
+          }
+          ctx.closePath(); ctx.fill();
+        }
+        layer(452, baseY - 126, 126, p.motif);
+        layer(336, baseY - 222, 106, p.motif2);
+        var rnd = mulberry(11), i;
+        for (i = 0; i < 15; i++) {
+          var onTop = i < 7;
+          var x = cx + (rnd() * 2 - 1) * (onTop ? 132 : 190);
+          var y = onTop ? baseY - 210 + rnd() * 14 : baseY - 112 + rnd() * 16;
+          ctx.fillStyle = i % 3 ? p.accent2 : p.gold;
+          ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = p.navy;
+        ctx.beginPath(); ctx.ellipse(cx, baseY + 14, 282, 27, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(cx - 62, baseY + 28, 124, 15);
+        ctx.beginPath(); ctx.ellipse(cx, baseY + 50, 114, 15, 0, 0, Math.PI * 2); ctx.fill();
+        gift(cx - 300, 646, 104, 84, p.accent, "#ffffff", Math.abs(Math.sin(ph * Math.PI * 2)) * -11);
+      }
+
+      function wrapLines(text, maxWidth) {
+        var lines = [];
+        text.split("\n").forEach(function (para) {
+          if (!para) { lines.push(""); return; }
+          var line = "";
+          for (var i = 0; i < para.length; i++) {
+            var test = line + para[i];
+            var closing = "，。！？、；：）」』…".indexOf(para[i]) !== -1;
+            if (!closing && ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = para[i]; }
+            else line = test;
+          }
+          if (line) lines.push(line);
+        });
+        return lines;
+      }
+
+      /* ---------- shared ground: deep festive frame, tinted card face ----------
+         The card face itself carries the colour: a warm gradient in the
+         palette tint, a faint gingham weave and scattered light dots, so no
+         template sits on a big sheet of plain white. Christmas gets warm
+         gold glow, birthdays a softer party glow; dark ink text and photos
+         stay clear on top. */
+      function paintCardFace(p, x, y, w, h, r) {
+        ctx.save();
+        rr(x, y, w, h, r); ctx.clip();
+        var grad = ctx.createLinearGradient(x, y, x + w * 0.35, y + h);
+        grad.addColorStop(0, p.card1 || p.base);
+        grad.addColorStop(0.55, p.base);
+        grad.addColorStop(1, p.card2 || p.base);
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y, w, h);
+        /* warm light from the top, colour glow in the lower corners */
+        var glow = ctx.createRadialGradient(x + w / 2, y - h * 0.08, 40, x + w / 2, y - h * 0.08, w * 0.95);
+        glow.addColorStop(0, state.mode === "christmas" ? "rgba(255,196,96,0.42)" : "rgba(255,214,224,0.50)");
+        glow.addColorStop(1, "rgba(255,196,96,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = p.dot || p.band;
+        ctx.beginPath(); ctx.ellipse(x + w * 0.06, y + h * 1.02, w * 0.55, h * 0.30, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(x + w * 0.98, y + h * 0.98, w * 0.50, h * 0.28, 0, 0, Math.PI * 2); ctx.fill();
+        /* faint gingham weave across the whole face */
+        ctx.globalAlpha = 0.34;
+        ctx.fillStyle = p.band;
+        var cell = 108, i, j;
+        for (i = 0; x + i * cell < x + w; i += 2) ctx.fillRect(x + i * cell, y, cell, h);
+        for (j = 0; y + j * cell < y + h; j += 2) ctx.fillRect(x, y + j * cell, w, cell);
+        ctx.globalAlpha = 1;
+        /* scattered light dots, offset rows */
+        ctx.fillStyle = p.dot || p.band;
+        var row = 0;
+        for (var dy = y + 58; dy < y + h; dy += 92, row++) {
+          for (var dx = x + 58 + (row % 2) * 46; dx < x + w - 20; dx += 92) {
+            ctx.beginPath(); ctx.arc(dx, dy, 7, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.fillStyle = "rgba(233,161,59,0.30)";
+        row = 0;
+        for (var gy = y + 104; gy < y + h; gy += 184, row++) {
+          for (var gx = x + 104 + (row % 2) * 92; gx < x + w - 20; gx += 184) {
+            sparkle(gx, gy, 13); ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+      function drawGround(p) {
+        /* deep coloured frame around the card face */
+        var frame = ctx.createLinearGradient(0, 0, W * 0.4, H);
+        frame.addColorStop(0, p.accent);
+        frame.addColorStop(1, p.deep || p.accent);
+        ctx.fillStyle = frame;
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(255,255,255,0.13)";
+        var cell = 108, i;
+        for (i = 0; i * cell < W; i += 2) ctx.fillRect(i * cell, 0, cell, H);
+        for (i = 0; i * cell < H; i += 2) ctx.fillRect(0, i * cell, W, cell);
+        ctx.fillStyle = "rgba(20,24,29,0.22)";
+        rr(74, 80, W - 148, H - 156, 46); ctx.fill();
+        paintCardFace(p, 64, 64, W - 128, H - 128, 46);
+        ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.lineWidth = 3;
+        rr(64, 64, W - 128, H - 128, 46); ctx.stroke();
+        ctx.strokeStyle = p.accent; ctx.lineWidth = 3.5;
+        ctx.setLineDash([13, 10]);
+        rr(94, 94, W - 188, H - 188, 34); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = p.sub;
+        ctx.font = "600 30px " + F_LATIN;
+        ctx.textAlign = "left";
+        ctx.fillText(state.mode === "christmas" ? "DEC 25 / CARD" : (hasDate() ? dateMono() + " / CARD" : "01 / CARD"), 138, 150);
+        ctx.textAlign = "right";
+        ctx.fillText("FOR SOMEONE YOU LIKE", W - 138, 150);
+        ctx.textAlign = "center";
+      }
+      /* falling snow / confetti, tiled vertically for a seamless loop */
+      function drawFalling(p, ph) {
+        var tile = H / 3, k;
+        if (state.mode === "christmas") {
+          FLAKES.forEach(function (f) {
+            var yy = ((f.y + ph) % 1) * tile;
+            var xx = f.x + Math.sin(ph * Math.PI * 2 + f.sway) * 18;
+            for (k = 0; k < 3; k++) {
+              ctx.globalAlpha = f.a * 0.38;
+              ctx.fillStyle = "#e9a13b";
+              ctx.beginPath(); ctx.arc(xx, yy + k * tile, f.r * 1.9, 0, Math.PI * 2); ctx.fill();
+              ctx.globalAlpha = f.a;
+              ctx.fillStyle = "#ffffff";
+              ctx.beginPath(); ctx.arc(xx, yy + k * tile, f.r, 0, Math.PI * 2); ctx.fill();
+            }
+          });
+        } else {
+          CONFETTI.forEach(function (c) {
+            var yy = ((c.y + ph) % 1) * tile;
+            ctx.fillStyle = c.c;
+            ctx.globalAlpha = 0.85;
+            for (k = 0; k < 3; k++) {
+              ctx.save();
+              ctx.translate(c.x + Math.sin(ph * Math.PI * 2 + c.rot) * 16, yy + k * tile);
+              ctx.rotate(c.rot + ph * Math.PI * 4);
+              ctx.fillRect(-c.w / 2, -c.w / 4, c.w, c.w / 2);
+              ctx.restore();
+            }
+          });
+        }
+        ctx.globalAlpha = 1;
+      }
+      function drawAgeSticker(p, ph) {
+        if (state.mode !== "birthday" || !state.age) return;
+        ctx.save();
+        ctx.translate(W - 215, 268);
+        ctx.rotate(0.09 + Math.sin(ph * Math.PI * 2) * 0.03);
+        ctx.fillStyle = p.navy;
+        rr(-86, -72, 172, 144, 20); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 3;
+        ctx.setLineDash([9, 7]);
+        rr(-72, -58, 144, 116, 14); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = "700 92px " + F_LATIN;
+        ctx.fillText(state.age, 0, -8);
+        ctx.font = "400 28px " + F_HAND;
+        ctx.fillText("岁", 0, 48);
+        ctx.restore();
+      }
+      function drawTitles(p, ph, opt) {
+        opt = opt || {};
+        var ey = opt.ey || 742, cy = opt.cy || 848, toy = opt.toy || 963;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = opt.accent || p.accent;
+        ctx.font = "400 " + Math.round((opt.titleSize || 112) * 0.60) + "px " + F_SCRIPT;
+        ctx.fillText(state.mode === "christmas" ? "Merry Christmas" : "Happy Birthday", W / 2, ey);
+        ctx.fillStyle = opt.ink || p.ink;
+        ctx.font = "400 " + ((opt.titleSize || 112) + 8) + "px " + F_DISPLAY;
+        spaced(state.mode === "christmas" ? "圣诞快乐" : "生日快乐", W / 2, cy, 18);
+        ctx.fillStyle = p.gold;
+        [[168, cy - 48, 0], [W - 168, cy - 48, 2.2], [205, cy + 57, 4.1], [W - 205, cy + 57, 1.1]].forEach(function (s) {
+          var tw = 0.55 + 0.45 * Math.sin(ph * Math.PI * 4 + s[2]);
+          ctx.globalAlpha = tw;
+          sparkle(s[0], s[1], 24 * (0.7 + 0.3 * tw)); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        if (opt.hideTo && (opt.noDatePill || !hasDate())) return;
+        var toText = opt.hideTo
+          ? "生日 · " + dateText()
+          : "致 · " + (state.to || "亲爱的朋友") + (hasDate() ? " · " + dateText() : "");
+        fitFont(toText, 40, "400", F_HAND, 700);
+        var tw2 = ctx.measureText(toText).width + 72;
+        ctx.fillStyle = opt.pillBg || "rgba(255,255,255,0.55)";
+        rr(W / 2 - tw2 / 2, toy - 35, tw2, 66, 33); ctx.fill();
+        ctx.strokeStyle = opt.pillLine || p.accent; ctx.lineWidth = 3;
+        rr(W / 2 - tw2 / 2, toy - 35, tw2, 66, 33); ctx.stroke();
+        ctx.fillStyle = opt.pillInk || opt.ink || p.ink;
+        ctx.fillText(toText, W / 2, toy);
+      }
+
+      /* ---------- template 1: classic flip card ---------- */
+      function drawClassicCover(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGround(p);
+        var sway = Math.sin(ph * Math.PI * 2) * 0.02;
+        if (state.mode === "christmas") {
+          candyCane(215, 500, 0.92, -0.16 + sway, ph, p.accent2 === "#2e7d52" ? "#d64541" : p.accent2);
+          candyCane(790, 500, 0.92, 0.16 - sway, ph, p.accent2 === "#2e7d52" ? "#d64541" : p.accent2);
+        } else {
+          bow(205, 505, 0.85, p.accent2, -0.14 + sway);
+          bow(W - 205, 505, 0.85, p.gold, 0.14 - sway);
+        }
+        bow(W / 2, 478, 2.05, p.accent, sway * 1.6);
+        ctx.fillStyle = p.gold;
+        [[330, 330, 0], [W - 330, 330, 2.0], [300, 625, 3.6], [W - 300, 625, 1.2]].forEach(function (s) {
+          var tw = 0.5 + 0.5 * Math.sin(ph * Math.PI * 4 + s[2]);
+          ctx.globalAlpha = 0.35 + 0.65 * tw;
+          sparkle(s[0], s[1], 26 * (0.7 + 0.3 * tw)); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        drawAgeSticker(p, ph);
+        drawTitles(p, ph);
+        /* open hint, gently pulsing */
+        ctx.globalAlpha = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(ph * Math.PI * 4));
+        ctx.fillStyle = p.accent;
+        ctx.font = "400 39px " + F_DISPLAY;
+        ctx.fillText("点一下，翻开看看", W / 2, 1108);
+        ctx.globalAlpha = 1;
+        bow(168, 1288, 0.62, p.accent, -0.12);
+        bow(W - 168, 1288, 0.62, p.accent, 0.12);
+        ctx.fillStyle = p.sub;
+        ctx.font = "400 33px " + F_HAND;
+        ctx.fillText("有一份祝福在里面", W / 2, 1296);
+        drawFalling(p, ph);
+      }
+
+      function drawClassicInside(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGround(p);
+        var hasPhoto = !!state.photo;
+        if (hasPhoto) {
+          /* polaroid-style photo, gently rocking */
+          var pw = 470, phh = 430;
+          ctx.save();
+          ctx.translate(W / 2, 425);
+          ctx.rotate(-0.035 + Math.sin(ph * Math.PI * 2) * 0.012);
+          ctx.fillStyle = "rgba(20,24,29,0.14)";
+          rr(-pw / 2 + 8, -phh / 2 + 14, pw, phh + 74, 14); ctx.fill();
+          ctx.fillStyle = "#fff6e8";
+          rr(-pw / 2, -phh / 2, pw, phh + 74, 14); ctx.fill();
+          ctx.save();
+          rr(-pw / 2 + 22, -phh / 2 + 22, pw - 44, phh - 22, 8); ctx.clip();
+          var img = state.photo;
+          var scale = Math.max((pw - 44) / img.width, (phh - 22) / img.height);
+          ctx.drawImage(img, -img.width * scale / 2, -phh / 2 + 22 + ((phh - 22) - img.height * scale) / 2, img.width * scale, img.height * scale);
+          ctx.restore();
+          /* tape */
+          ctx.fillStyle = p.band.replace(/0\.\d+\)/, "0.75)");
+          ctx.save();
+          ctx.translate(0, -phh / 2 - 4); ctx.rotate(-0.04);
+          ctx.fillRect(-95, -24, 190, 48);
+          ctx.restore();
+          ctx.restore();
+          bow(190, 640, 0.8, p.accent, -0.15);
+          bow(W - 190, 640, 0.8, p.accent2 === "#ffffff" ? p.accent : p.accent2, 0.15);
+        } else if (state.mode === "christmas") {
+          drawTreeScene(p, ph);
+        } else {
+          drawCakeScene(p, ph);
+        }
+
+        drawAgeSticker(p, ph);
+        drawTitles(p, ph);
+
+        /* message */
+        var size = 43, lines = [];
+        while (size >= 32) {
+          ctx.font = "400 " + size + "px " + F_HAND;
+          lines = wrapLines(state.msg || "", 760);
+          if (lines.length <= 3) break;
+          size -= 3;
+        }
+        ctx.fillStyle = "#3c4450";
+        var lh = size * 1.62;
+        lines.slice(0, 4).forEach(function (line, idx) {
+          ctx.fillText(line, W / 2, 1064 + idx * lh);
+        });
+
+        /* sender + corner bows */
+        bow(168, 1288, 0.62, p.accent, -0.12);
+        bow(W - 168, 1288, 0.62, p.accent, 0.12);
+        drawSender(p, 1296);
+
+        drawFalling(p, ph);
+      }
+
+      /* ---------- shared pieces for the other templates ---------- */
+      function drawMessage(p, y, color, maxW, serif) {
+        var size = 43, lines = [];
+        while (size >= 32) {
+          ctx.font = (serif ? "600 " : "400 ") + size + "px " + (serif ? F_SERIF : F_HAND);
+          lines = wrapLines(state.msg || "", maxW || 760);
+          if (lines.length <= 3) break;
+          size -= 3;
+        }
+        ctx.fillStyle = color || "#3c4450";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        var lh = size * 1.62;
+        lines.slice(0, 4).forEach(function (line, idx) { ctx.fillText(line, W / 2, y + idx * lh); });
+      }
+      function drawSender(p, y, color, serif) {
+        ctx.fillStyle = color || p.sub;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        var text = "—— " + (state.from || "你的朋友") + (hasDate() ? " · " + dateText() : "");
+        fitFont(text, 37, serif ? "600" : "400", serif ? F_SERIF : F_HAND, 640);
+        ctx.fillText(text, W / 2, y);
+      }
+      function drawHint(p, ph, y, text, color, serif) {
+        ctx.globalAlpha = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(ph * Math.PI * 4));
+        ctx.fillStyle = color || p.accent;
+        ctx.font = serif ? "600 36px " + F_SERIF : "400 39px " + F_DISPLAY;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(text || "点一下，翻开看看", W / 2, y);
+        ctx.globalAlpha = 1;
+      }
+      function drawCornerBows(p, y) {
+        bow(168, y - 8, 0.62, p.accent, -0.12);
+        bow(W - 168, y - 8, 0.62, p.accent, 0.12);
+      }
+      function drawPhotoFill(x, y, w, h, r) {
+        if (!state.photo) return;
+        ctx.save();
+        rr(x, y, w, h, r || 8); ctx.clip();
+        var img = state.photo;
+        var scale = Math.max(w / img.width, h / img.height);
+        ctx.drawImage(img, x + (w - img.width * scale) / 2, y + (h - img.height * scale) / 2, img.width * scale, img.height * scale);
+        ctx.restore();
+      }
+      function drawMotifMini(p, ph, cx, cy, s) {
+        ctx.save();
+        ctx.translate(cx, cy); ctx.scale(s, s); ctx.translate(-W / 2, -450);
+        if (state.mode === "christmas") drawTreeScene(p, ph); else drawCakeScene(p, ph);
+        ctx.restore();
+      }
+      function drawPolaroidCard(cx, cy, w, rot, p, ph, content, caption) {
+        var h = w * 1.16, ix = -w / 2 + 18, iy = -h / 2 + 18, iw = w - 36, ih = h - 96;
+        ctx.save();
+        ctx.translate(cx, cy); ctx.rotate(rot);
+        ctx.fillStyle = "rgba(20,24,29,0.14)";
+        rr(-w / 2 + 7, -h / 2 + 13, w, h, 12); ctx.fill();
+        ctx.fillStyle = "#fff6e8";
+        rr(-w / 2, -h / 2, w, h, 12); ctx.fill();
+        if (content === "photo" && state.photo) {
+          drawPhotoFill(ix, iy, iw, ih, 6);
+        } else {
+          ctx.save();
+          rr(ix, iy, iw, ih, 6); ctx.clip();
+          ctx.fillStyle = p.base; ctx.fillRect(ix, iy, iw, ih);
+          ctx.fillStyle = p.band;
+          var cell = 54, i;
+          for (i = 0; ix + i * cell < ix + iw; i += 2) ctx.fillRect(ix + i * cell, iy, cell, ih);
+          for (i = 0; iy + i * cell < iy + ih; i += 2) ctx.fillRect(ix, iy + i * cell, iw, cell);
+          if (content === "bow") bow(0, iy + ih / 2, w / 250, p.accent, -0.05);
+          else if (content === "candy" && state.mode === "christmas") candyCane(-w * 0.08, iy + ih / 2, w / 400, -0.12, ph, "#d64541");
+          else if (content === "candy") bow(0, iy + ih / 2, w / 250, p.gold, 0.08);
+          else drawMotifMini(p, ph, 0, iy + ih / 2 + 8, w / 600);
+          ctx.restore();
+        }
+        if (caption) {
+          ctx.fillStyle = p.ink;
+          ctx.font = "400 " + Math.round(w * 0.092) + "px " + F_HAND;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(caption, 0, h / 2 - 40);
+        }
+        ctx.restore();
+      }
+      function drawEnvelopeArt(p, ph, cx, cy, w, h) {
+        var x = cx - w / 2, y = cy - h / 2;
+        ctx.fillStyle = "rgba(20,24,29,0.12)";
+        rr(x + 8, y + 16, w, h, 20); ctx.fill();
+        ctx.fillStyle = p.card1 || p.base;
+        rr(x, y, w, h, 20); ctx.fill();
+        ctx.save();
+        rr(x, y, w, h, 20); ctx.clip();
+        ctx.fillStyle = p.base;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(cx - 40, cy + 30); ctx.lineTo(x, y + h); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x + w, y); ctx.lineTo(cx + 40, cy + 30); ctx.lineTo(x + w, y + h); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = p.band;
+        ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(cx, cy + 36); ctx.lineTo(x + w, y + h); ctx.closePath(); ctx.fill();
+        /* flap */
+        ctx.fillStyle = p.accent;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(cx, cy + 26); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.lineWidth = 3.5;
+        ctx.setLineDash([12, 9]);
+        ctx.beginPath(); ctx.moveTo(x + 22, y + 16); ctx.lineTo(cx, cy + 2); ctx.lineTo(x + w - 22, y + 16); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+        ctx.strokeStyle = p.band; ctx.lineWidth = 3;
+        rr(x, y, w, h, 20); ctx.stroke();
+        /* stamp */
+        ctx.save();
+        ctx.translate(cx + w / 2 - 118, y + 88); ctx.rotate(0.06);
+        ctx.fillStyle = "#fff6e8"; rr(-48, -58, 96, 116, 6); ctx.fill();
+        ctx.strokeStyle = p.accent; ctx.lineWidth = 3; ctx.setLineDash([7, 6]);
+        rr(-40, -50, 80, 100, 4); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = p.base; ctx.fillRect(-34, -44, 68, 88);
+        ctx.fillStyle = p.gold; star(0, -8, 27, 0); ctx.fill();
+        ctx.fillStyle = p.sub; ctx.font = "700 " + (hasDate() ? 22 : 24) + "px " + F_LATIN;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(state.mode === "christmas" ? "DEC 25" : (hasDate() ? dateParts().mo + "/" + dateParts().d : "HBD"), 0, 32);
+        ctx.restore();
+        /* wax seal with bow */
+        var pulse = 1 + 0.05 * Math.sin(ph * Math.PI * 4);
+        ctx.fillStyle = state.mode === "christmas" ? "#b23a36" : p.accent2;
+        ctx.beginPath(); ctx.arc(cx, cy + 22, 56 * pulse, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy + 22, 45 * pulse, 0, Math.PI * 2); ctx.stroke();
+        bow(cx, cy + 18, 0.52, "#ffffff", 0);
+        /* address */
+        ctx.fillStyle = p.ink;
+        ctx.font = "400 47px " + F_HAND;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("致 · " + (state.to || "亲爱的朋友"), cx, y + h - 94);
+        ctx.fillStyle = p.sub;
+        ctx.font = "400 33px " + F_HAND;
+        ctx.fillText("寄自 " + (state.from || "你的朋友"), cx, y + h - 40);
+      }
+      function drawBigGift(p, ph, cx, cy, s, open) {
+        var bw = 440 * s, bh = 330 * s, top = cy - bh / 2;
+        ctx.fillStyle = "rgba(20,24,29,0.10)";
+        ctx.beginPath(); ctx.ellipse(cx, cy + bh / 2 + 16 * s, bw * 0.54, 16 * s, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = p.accent;
+        rr(cx - bw / 2, top, bw, bh, 18 * s); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.30)";
+        var i, j;
+        for (i = 0; i < 5; i++) for (j = 0; j < 4; j++) {
+          ctx.beginPath();
+          ctx.arc(cx - bw / 2 + (i + 0.5) * bw / 5 + (j % 2 ? 22 * s : -22 * s), top + (j + 0.5) * bh / 4, 11 * s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(cx - 34 * s, top, 68 * s, bh);
+        if (open) {
+          ctx.fillStyle = "rgba(20,24,29,0.28)";
+          ctx.beginPath(); ctx.ellipse(cx, top + 6 * s, bw / 2 - 8 * s, 30 * s, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.save();
+          ctx.translate(cx - bw * 0.72, top - 120 * s); ctx.rotate(-0.38);
+          ctx.fillStyle = p.accent;
+          rr(-bw * 0.54, -42 * s, bw * 1.08, 84 * s, 16 * s); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(-34 * s, -42 * s, 68 * s, 84 * s);
+          bow(0, -58 * s, 1.05 * s, p.gold, 0);
+          ctx.restore();
+        } else {
+          var bounce = Math.abs(Math.sin(ph * Math.PI * 2)) * -14 * s;
+          ctx.fillStyle = p.accent;
+          rr(cx - bw * 0.54, top - 76 * s + bounce, bw * 1.08, 84 * s, 16 * s); ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(cx - 34 * s, top - 76 * s + bounce, 68 * s, 84 * s);
+          bow(cx, top - 96 * s + bounce, 1.25 * s, state.mode === "christmas" ? p.accent2 : p.gold, Math.sin(ph * Math.PI * 2) * 0.03);
+        }
+      }
+      function drawGlobeArt(p, ph, cx, cy, r, usePhoto) {
+        ctx.fillStyle = "rgba(20,24,29,0.10)";
+        ctx.beginPath(); ctx.ellipse(cx, cy + r + 104, r * 0.78, 17, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+        var grad = ctx.createLinearGradient(cx, cy - r, cx, cy + r);
+        if (state.mode === "christmas") { grad.addColorStop(0, "#8fc3ec"); grad.addColorStop(0.65, "#cfe6f7"); grad.addColorStop(1, "#eaf6ff"); }
+        else { grad.addColorStop(0, "#ffb9d2"); grad.addColorStop(0.65, "#ffd9e6"); grad.addColorStop(1, "#fff0e0"); }
+        ctx.fillStyle = grad; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+        if (usePhoto && state.photo) {
+          drawPhotoFill(cx - r, cy - r, r * 2, r * 2, r);
+        } else {
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.ellipse(cx, cy + r * 0.94, r * 0.98, r * 0.30, 0, 0, Math.PI * 2); ctx.fill();
+          drawMotifMini(p, ph, cx, cy + r * 0.10, r / 395);
+        }
+        /* snow inside the glass */
+        ctx.fillStyle = "#ffffff";
+        for (var i = 0; i < 42; i++) {
+          var sx = cx - r + ((i * 137 + 53) % (r * 2));
+          var sy = cy - r + ((i * 89 + ph * r * 1.6) % (r * 2));
+          ctx.globalAlpha = 0.45 + (i % 5) * 0.11;
+          ctx.beginPath(); ctx.arc(sx, sy, 3.5 + (i % 4) * 1.8, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "rgba(255,255,255,0.42)";
+        ctx.save();
+        ctx.translate(cx - r * 0.42, cy - r * 0.48); ctx.rotate(-0.55);
+        ctx.beginPath(); ctx.ellipse(0, 0, r * 0.13, r * 0.34, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        ctx.restore();
+        ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 9;
+        ctx.beginPath(); ctx.arc(cx, cy, r - 4, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = p.band; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy, r + 3, 0, Math.PI * 2); ctx.stroke();
+        /* base */
+        ctx.fillStyle = p.navy;
+        ctx.beginPath();
+        ctx.moveTo(cx - r * 0.58, cy + r - 16);
+        ctx.lineTo(cx + r * 0.58, cy + r - 16);
+        ctx.lineTo(cx + r * 0.72, cy + r + 78);
+        ctx.lineTo(cx - r * 0.72, cy + r + 78);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = p.gold;
+        rr(cx - r * 0.34, cy + r + 14, r * 0.68, 38, 19); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        var plaque = state.mode === "christmas" ? "MERRY XMAS" : (hasDate() ? dateShort() : "HAPPY DAY");
+        ctx.font = "700 " + (plaque.length > 7 ? 23 : 27) + "px " + F_LATIN;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(plaque, cx, cy + r + 34);
+      }
+      function drawGinghamFull(p, dark) {
+        if (dark) {
+          var dg = ctx.createLinearGradient(0, 0, W * 0.4, H);
+          dg.addColorStop(0, p.accent);
+          dg.addColorStop(1, p.deep || p.accent);
+          ctx.fillStyle = dg;
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = "rgba(255,255,255,0.13)";
+          var cell = 108, i;
+          for (i = 0; i * cell < W; i += 2) ctx.fillRect(i * cell, 0, cell, H);
+          for (i = 0; i * cell < H; i += 2) ctx.fillRect(0, i * cell, W, cell);
+          ctx.fillStyle = "rgba(255,209,102,0.35)";
+          for (var dy = 64; dy < H; dy += 128) {
+            for (var dx = 64 + ((dy / 128) % 2) * 64; dx < W; dx += 128) {
+              ctx.beginPath(); ctx.arc(dx, dy, 6, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        } else {
+          paintCardFace(p, 0, 0, W, H, 0);
+        }
+      }
+
+      /* ---------- template 2: envelope ---------- */
+      function drawEnvelopeCover(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGround(p);
+        bow(190, 300, 0.7, p.accent, -0.14);
+        bow(W - 190, 300, 0.7, p.accent, 0.14);
+        drawEnvelopeArt(p, ph, W / 2, 500, 680, 440);
+        drawAgeSticker(p, ph);
+        if (hasDate()) {
+          drawTitles(p, ph, { ey: 828, cy: 918, toy: 1024, hideTo: true });
+          drawHint(p, ph, 1112, "点一下，拆开信封");
+        } else {
+          drawTitles(p, ph, { ey: 845, cy: 942, hideTo: true });
+          drawHint(p, ph, 1085, "点一下，拆开信封");
+        }
+        drawCornerBows(p, 1296);
+        ctx.fillStyle = p.sub;
+        ctx.font = "400 33px " + F_HAND;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("里面有一封信", W / 2, 1296);
+        drawFalling(p, ph);
+      }
+      function drawEnvelopeInside(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGround(p);
+        ctx.fillStyle = "rgba(20,24,29,0.10)";
+        rr(152, 222, 800, 856, 22); ctx.fill();
+        paintCardFace(p, 140, 205, 800, 856, 22);
+        ctx.save();
+        rr(140, 205, 800, 856, 22); ctx.clip();
+        ctx.strokeStyle = "rgba(120,150,200,0.30)"; ctx.lineWidth = 2.5;
+        for (var y = 600; y < 1040; y += 66) {
+          ctx.beginPath(); ctx.moveTo(185, y); ctx.lineTo(895, y); ctx.stroke();
+        }
+        ctx.strokeStyle = "rgba(214,69,65,0.35)";
+        ctx.beginPath(); ctx.moveTo(218, 205); ctx.lineTo(218, 1061); ctx.stroke();
+        ctx.restore();
+        bow(W / 2, 318, 0.95, p.accent, Math.sin(ph * Math.PI * 2) * 0.03);
+        if (hasDate()) {
+          /* letter date, top-left of the page like a real letter */
+          ctx.fillStyle = p.sub;
+          ctx.font = "400 34px " + F_HAND;
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText(dateText(), 252, 262);
+          ctx.textAlign = "center";
+        }
+        drawTitles(p, ph, { ey: 428, cy: 512, titleSize: 82, hideTo: true, noDatePill: true });
+        ctx.fillStyle = p.ink;
+        ctx.font = "400 45px " + F_HAND;
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText("亲爱的 " + (state.to || "朋友") + "：", 252, 612);
+        ctx.textAlign = "center";
+        drawMessage(p, 712, "#3c4450", 640);
+        drawSender(p, 972);
+        if (state.photo) drawPolaroidCard(778, 392, 252, 0.09, p, ph, "photo", "");
+        drawAgeSticker(p, ph);
+        drawCornerBows(p, 1296);
+        ctx.fillStyle = p.sub;
+        ctx.font = "400 33px " + F_HAND;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("封好啦，寄给你", W / 2, 1296);
+        drawFalling(p, ph);
+      }
+
+      /* ---------- template 3: polaroid ---------- */
+      function drawPolaroidCover(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGround(p);
+        var rock = Math.sin(ph * Math.PI * 2) * 0.012;
+        drawPolaroidCard(322, 508, 356, -0.15 + rock, p, ph, "bow", "");
+        drawPolaroidCard(W - 322, 508, 356, 0.15 - rock, p, ph, "candy", "");
+        drawPolaroidCard(W / 2, 478, 438, -0.02 + rock, p, ph, state.photo ? "photo" : "motif",
+          (state.mode === "christmas" ? "圣诞快乐" : "生日快乐") + " · " + (state.to || "亲爱的朋友"));
+        drawAgeSticker(p, ph);
+        if (hasDate()) {
+          drawTitles(p, ph, { ey: 812, cy: 900, toy: 1008, hideTo: true });
+          drawHint(p, ph, 1096, "点一下，翻到背面");
+        } else {
+          drawTitles(p, ph, { ey: 828, cy: 922, hideTo: true });
+          drawHint(p, ph, 1068, "点一下，翻到背面");
+        }
+        drawCornerBows(p, 1296);
+        ctx.fillStyle = p.sub;
+        ctx.font = "400 33px " + F_HAND;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("背面写了祝福", W / 2, 1296);
+        drawFalling(p, ph);
+      }
+      function drawPolaroidInside(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGround(p);
+        drawPolaroidCard(W / 2, 448, 512, -0.025 + Math.sin(ph * Math.PI * 2) * 0.01, p, ph,
+          state.photo ? "photo" : "motif",
+          (state.mode === "christmas" ? "Merry Christmas" : "Happy Birthday") + " · " + (state.to || "亲爱的朋友"));
+        drawAgeSticker(p, ph);
+        bow(W / 2, 812, 0.72, p.accent, 0);
+        drawMessage(p, 918, "#3c4450", 760);
+        drawSender(p, 1188);
+        drawCornerBows(p, 1296);
+        ctx.fillStyle = p.sub;
+        ctx.font = "600 31px " + F_LATIN;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        spaced(state.mode === "christmas" ? "DEC 25" : (hasDate() ? dateMono() : "YOUR DAY"), W / 2, 1296, 5);
+        drawFalling(p, ph);
+      }
+
+      /* ---------- template 4: poster ---------- */
+      function drawPosterCover(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGinghamFull(p, false);
+        ctx.fillStyle = p.sub;
+        ctx.font = "600 30px " + F_LATIN;
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "left"; ctx.fillText(state.mode === "christmas" ? "DEC 25 / POSTER" : (hasDate() ? dateMono() + " / POSTER" : "01 / POSTER"), 72, 84);
+        ctx.textAlign = "right"; ctx.fillText("FOR SOMEONE YOU LIKE", W - 72, 84);
+        ctx.textAlign = "center";
+        var med = ctx.createRadialGradient(W / 2, 400, 60, W / 2, 468, 330);
+        med.addColorStop(0, "rgba(255,252,244,0.95)");
+        med.addColorStop(0.7, p.card1 || p.base);
+        med.addColorStop(1, p.card2 || p.base);
+        ctx.fillStyle = med;
+        ctx.beginPath(); ctx.arc(W / 2, 468, 318, 0, Math.PI * 2); ctx.fill();
+        ctx.save();
+        ctx.beginPath(); ctx.arc(W / 2, 468, 318, 0, Math.PI * 2); ctx.clip();
+        ctx.fillStyle = p.dot || p.band;
+        for (var my = 218; my < 730; my += 86) {
+          for (var mx = 268 + ((my / 86) % 2) * 43; mx < 830; mx += 86) {
+            ctx.beginPath(); ctx.arc(mx, my, 6.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.restore();
+        ctx.strokeStyle = p.accent; ctx.lineWidth = 3.5; ctx.setLineDash([13, 10]);
+        ctx.beginPath(); ctx.arc(W / 2, 468, 292, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(W / 2, 468, 292, 0, Math.PI * 2); ctx.clip();
+        drawMotifMini(p, ph, W / 2, 492, 0.86);
+        ctx.restore();
+        drawAgeSticker(p, ph);
+        ctx.fillStyle = p.accent;
+        ctx.fillRect(0, 905, W, H - 905);
+        ctx.fillStyle = "rgba(255,255,255,0.14)";
+        for (var i = 0; i * 108 < W; i += 2) ctx.fillRect(i * 108, 905, 108, H - 905);
+        drawTitles(p, ph, { ey: 988, cy: 1088, toy: 1202, accent: "#ffffff", ink: "#ffffff", pillBg: "rgba(255,255,255,0.18)", pillLine: "rgba(255,255,255,0.55)", pillInk: "#ffffff" });
+        drawHint(p, ph, 1318, "点一下，翻开看看", "#ffffff");
+        drawFalling(p, ph);
+      }
+      function drawPosterInside(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGinghamFull(p, true);
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        ctx.font = "600 30px " + F_LATIN;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        spaced("FOR SOMEONE YOU LIKE", W / 2, 118, 6);
+        drawTitles(p, ph, { ey: 196, cy: 288, toy: 372, titleSize: 100, accent: "#ffffff", ink: "#ffffff", pillBg: "rgba(255,255,255,0.18)", pillLine: "rgba(255,255,255,0.55)", pillInk: "#ffffff" });
+        ctx.fillStyle = "rgba(20,24,29,0.16)";
+        rr(118, 452, W - 236, 724, 38); ctx.fill();
+        paintCardFace(p, 108, 438, W - 216, 724, 38);
+        if (state.photo) {
+          drawPhotoFill(330, 492, 420, 272, 20);
+        } else {
+          drawMotifMini(p, ph, W / 2, 632, 0.54);
+        }
+        drawMessage(p, 856, "#3c4450", 700);
+        drawSender(p, 1062, p.sub);
+        bow(W / 2, 1106, 0.55, p.accent, 0);
+        drawAgeSticker(p, ph);
+        bow(W / 2, 1288, 0.66, "#ffffff", 0);
+        drawFalling(p, ph);
+      }
+
+      /* ---------- template 5: snow globe ---------- */
+      function drawGlobeCover(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGround(p);
+        drawGlobeArt(p, ph, W / 2, 462, 288, false);
+        drawAgeSticker(p, ph);
+        drawTitles(p, ph, { ey: 918, cy: 1008, toy: 1102 });
+        drawHint(p, ph, 1196, "点一下，摇一摇");
+        drawCornerBows(p, 1296);
+        ctx.fillStyle = p.sub;
+        ctx.font = "400 33px " + F_HAND;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(state.mode === "christmas" ? "把冬天装进玻璃球" : "把好运装进玻璃球", W / 2, 1296);
+        drawFalling(p, ph);
+      }
+      function drawGlobeInside(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGround(p);
+        drawGlobeArt(p, ph, W / 2, 378, 208, true);
+        drawAgeSticker(p, ph);
+        drawTitles(p, ph, { ey: 728, cy: 818, toy: 902 });
+        drawMessage(p, 1006, "#3c4450", 760);
+        drawSender(p, 1232);
+        drawCornerBows(p, 1318);
+        drawFalling(p, ph);
+      }
+
+      /* ---------- template 6: gift box ---------- */
+      function drawGiftCover(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGround(p);
+        ctx.fillStyle = p.gold;
+        [[238, 330, 0], [W - 238, 330, 2.0], [205, 600, 3.6], [W - 205, 600, 1.2], [300, 205, 4.4], [W - 300, 205, 0.8]].forEach(function (s) {
+          var tw = 0.5 + 0.5 * Math.sin(ph * Math.PI * 4 + s[2]);
+          ctx.globalAlpha = 0.35 + 0.65 * tw;
+          sparkle(s[0], s[1], 27 * (0.7 + 0.3 * tw)); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        drawBigGift(p, ph, W / 2, 532, 1.06, false);
+        drawAgeSticker(p, ph);
+        drawTitles(p, ph, { ey: 812, cy: 906, toy: 1000 });
+        drawHint(p, ph, 1108, "点一下，拆礼物");
+        drawCornerBows(p, 1296);
+        ctx.fillStyle = p.sub;
+        ctx.font = "400 33px " + F_HAND;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("里面藏着祝福", W / 2, 1296);
+        drawFalling(p, ph);
+      }
+      function drawGiftInside(ph) {
+        var p = PALETTES[state.mode][state.style];
+        drawGround(p);
+        drawTitles(p, ph, { ey: 202, cy: 292, toy: 372, titleSize: 100 });
+        /* burst */
+        var cols = ["#ffd166", "#ff8fa3", "#8be0c8", "#ffffff"];
+        for (var i = 0; i < 26; i++) {
+          var a = (i / 26) * Math.PI * 2 + ph * 0.6;
+          var dist = 215 + (i % 4) * 34 + Math.sin(ph * Math.PI * 2 + i) * 10;
+          var x = W / 2 + Math.cos(a) * dist * 1.25;
+          var y = 575 + Math.sin(a) * dist * 0.78;
+          ctx.fillStyle = cols[i % 4];
+          ctx.globalAlpha = 0.55 + 0.45 * Math.sin(ph * Math.PI * 4 + i * 1.3);
+          if (i % 3 === 0) { sparkle(x, y, 17); ctx.fill(); }
+          else { ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill(); }
+        }
+        ctx.globalAlpha = 1;
+        if (state.photo) drawPolaroidCard(W / 2, 552, 344, -0.03, p, ph, "photo", "");
+        else drawMotifMini(p, ph, W / 2, 562, 0.58);
+        drawBigGift(p, ph, W / 2, 862, 0.96, true);
+        drawAgeSticker(p, ph);
+        drawMessage(p, 1102, "#3c4450", 760);
+        drawSender(p, 1296);
+        drawCornerBows(p, 1296);
+        drawFalling(p, ph);
+      }
+
+      /* ---------- templates 7-9: dark gold-foil "collector" cards ----------
+         Merged in from the earlier dark-green/gold version: deep ground,
+         thin gold double border with corner diamonds, serif titles,
+         and the photo set into an arch frame on the inside. */
+      var NOIR = [
+        { name: "松林金", bg1: "#17503a", bg2: "#062015", ink: "#f7efdb", sub: "rgba(247,239,219,0.72)",
+          gold: "#d9b36c", accent: "#e05a4e", tree1: "#2e7d52", tree2: "#3d9968",
+          cake1: "#f3e5c8", cake2: "#b23a36", arch: "rgba(255,255,255,0.07)", hill: "rgba(255,255,255,0.08)" },
+        { name: "酒红夜", bg1: "#5c1a2a", bg2: "#2a0812", ink: "#f9efe0", sub: "rgba(249,239,224,0.72)",
+          gold: "#dcb877", accent: "#e8a0a8", tree1: "#2e7d52", tree2: "#3d9968",
+          cake1: "#f3e5c8", cake2: "#7e2438", arch: "rgba(255,255,255,0.07)", hill: "rgba(255,255,255,0.08)" },
+        { name: "雪松金", bg1: "#e9f3dc", bg2: "#9fc7a8", ink: "#173d2a", sub: "rgba(23,61,42,0.72)",
+          gold: "#9a742c", accent: "#c0392b", tree1: "#256b45", tree2: "#2e7d52",
+          cake1: "#fff6e0", cake2: "#2e7d52", arch: "rgba(255,252,240,0.55)", hill: "rgba(46,125,82,0.18)" }
+      ];
+      function noirPalette(v) {
+        return { base: v.bg2, band: "rgba(217,179,108,0.35)", ink: v.ink, sub: v.sub,
+                 accent: v.gold, accent2: v.accent, motif: v.tree1, motif2: v.tree2,
+                 gold: v.gold, navy: "#22355e" };
+      }
+      function drawNoirGround(v) {
+        var grad = ctx.createRadialGradient(W / 2, 560, 120, W / 2, 720, 980);
+        grad.addColorStop(0, v.bg1);
+        grad.addColorStop(1, v.bg2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = v.hill;
+        ctx.beginPath(); ctx.ellipse(W / 2, H + 130, 760, 300, 0, 0, Math.PI * 2); ctx.fill();
+        /* faint gold diamond lattice + light dots across the whole face */
+        ctx.save();
+        rr(60, 60, W - 120, H - 120, 34); ctx.clip();
+        ctx.strokeStyle = v.gold; ctx.globalAlpha = 0.13; ctx.lineWidth = 2;
+        for (var lx = -H; lx < W + H; lx += 96) {
+          ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx + H, H); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(lx + H, 0); ctx.lineTo(lx, H); ctx.stroke();
+        }
+        ctx.globalAlpha = 0.30;
+        ctx.fillStyle = v.gold;
+        for (var ly = 118; ly < H - 60; ly += 96) {
+          for (var lxx = 118 + ((ly / 96) % 2) * 48; lxx < W - 60; lxx += 96) {
+            ctx.save();
+            ctx.translate(lxx, ly); ctx.rotate(Math.PI / 4);
+            ctx.fillRect(-4.5, -4.5, 9, 9);
+            ctx.restore();
+          }
+        }
+        ctx.globalAlpha = 1;
+        ctx.restore();
+        ctx.strokeStyle = v.gold; ctx.lineWidth = 3;
+        rr(56, 56, W - 112, H - 112, 36); ctx.stroke();
+        ctx.globalAlpha = 0.55; ctx.lineWidth = 1.5;
+        rr(72, 72, W - 144, H - 144, 28); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = v.gold;
+        [[56, 56], [W - 56, 56], [56, H - 56], [W - 56, H - 56]].forEach(function (c) {
+          ctx.save();
+          ctx.translate(c[0], c[1]); ctx.rotate(Math.PI / 4);
+          ctx.fillRect(-9, -9, 18, 18);
+          ctx.restore();
+        });
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      }
+      function drawNoirFalling(v, ph) {
+        var tile = H / 3, k;
+        ctx.save();
+        rr(60, 60, W - 120, H - 120, 34); ctx.clip();
+        if (state.mode === "christmas") {
+          ctx.fillStyle = v.ink;
+          FLAKES.forEach(function (f) {
+            var yy = ((f.y + ph) % 1) * tile;
+            var xx = f.x + Math.sin(ph * Math.PI * 2 + f.sway) * 18;
+            ctx.globalAlpha = f.a * 0.9;
+            for (k = 0; k < 3; k++) {
+              ctx.beginPath(); ctx.arc(xx, yy + k * tile, f.r * 0.85, 0, Math.PI * 2); ctx.fill();
+            }
+          });
+        } else {
+          var cols = [v.gold, v.accent, v.ink];
+          CONFETTI.forEach(function (c, i) {
+            var yy = ((c.y + ph) % 1) * tile;
+            ctx.fillStyle = cols[i % 3];
+            ctx.globalAlpha = 0.8;
+            for (k = 0; k < 3; k++) {
+              ctx.beginPath();
+              ctx.arc(c.x + Math.sin(ph * Math.PI * 2 + c.rot) * 16, yy + k * tile, 5 + (i % 3) * 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+        }
+        ctx.globalAlpha = 1;
+        ctx.restore();
+      }
+      function drawNoirTree(cx, top, s, ph, v) {
+        ctx.save();
+        ctx.translate(cx, top); ctx.scale(s, s);
+        var pulse = 1 + 0.13 * Math.sin(ph * Math.PI * 4);
+        ctx.fillStyle = v.gold;
+        star(0, 0, 42 * pulse, Math.sin(ph * Math.PI * 2) * 0.1); ctx.fill();
+        ctx.globalAlpha = 0.35 + 0.3 * Math.sin(ph * Math.PI * 4);
+        sparkle(0, 0, 70 * pulse); ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#8a5a36";
+        rr(-20, 420, 40, 56, 7); ctx.fill();
+        var layers = [
+          { w: 215, y: 34, h: 168 },
+          { w: 305, y: 122, h: 190 },
+          { w: 395, y: 222, h: 212 }
+        ];
+        layers.forEach(function (L, idx) {
+          ctx.fillStyle = idx % 2 ? v.tree1 : v.tree2;
+          ctx.beginPath();
+          ctx.moveTo(0, L.y);
+          ctx.quadraticCurveTo(L.w * 0.56, L.y + L.h * 0.62, L.w / 2, L.y + L.h);
+          var n = 6, i;
+          for (i = 1; i <= n; i++) {
+            var x = L.w / 2 - (i / n) * L.w;
+            ctx.quadraticCurveTo(x + L.w / n / 2, L.y + L.h + 24, x, L.y + L.h);
+          }
+          ctx.quadraticCurveTo(-L.w * 0.56, L.y + L.h * 0.62, 0, L.y);
+          ctx.fill();
+        });
+        /* gold garlands */
+        ctx.strokeStyle = v.gold; ctx.lineWidth = 4; ctx.globalAlpha = 0.85;
+        [[150, 82], [252, 122], [356, 162]].forEach(function (g) {
+          ctx.beginPath();
+          ctx.moveTo(-g[1], g[0] - 26);
+          ctx.quadraticCurveTo(0, g[0] + 34, g[1], g[0] - 26);
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+        /* baubles, gently twinkling */
+        var rnd = mulberry(2025), i;
+        var cols = [v.accent, v.gold, "#f7efdb"];
+        for (i = 0; i < 30; i++) {
+          var t = rnd();
+          var y = 84 + t * 330;
+          var half = 26 + t * 158;
+          var x = (rnd() * 2 - 1) * half;
+          ctx.globalAlpha = 0.6 + 0.4 * (0.5 + 0.5 * Math.sin(ph * Math.PI * 4 + i * 1.9));
+          ctx.fillStyle = cols[i % 3];
+          ctx.beginPath(); ctx.arc(x, y, 9 + (i % 3) * 2.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        /* two little presents at the foot of the tree */
+        [[-196, 438, 92, 72, v.accent], [196, 446, 80, 64, v.gold]].forEach(function (g) {
+          ctx.fillStyle = g[4];
+          rr(g[0] - g[2] / 2, g[1] - g[3] / 2, g[2], g[3], 8); ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.88)";
+          ctx.fillRect(g[0] - 7, g[1] - g[3] / 2, 14, g[3]);
+          ctx.fillRect(g[0] - g[2] / 2, g[1] - 7, g[2], 14);
+        });
+        ctx.restore();
+      }
+      function drawNoirCake(cx, baseY, s, ph, v) {
+        ctx.save();
+        ctx.translate(cx, baseY); ctx.scale(s, s);
+        [[-302, -288, 72, v.accent, 0], [306, -314, 80, v.gold, 2.1]].forEach(function (b) {
+          var bob = Math.sin(ph * Math.PI * 2 + b[4]) * 14;
+          var x = b[0], y = b[1] + bob, r = b[2];
+          ctx.strokeStyle = v.sub; ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(x, y + r * 1.14);
+          ctx.bezierCurveTo(x - 24, y + r + 66, x + 28, y + r + 112, x > 0 ? 120 : -120, -52);
+          ctx.stroke();
+          ctx.fillStyle = b[3];
+          ctx.beginPath(); ctx.ellipse(x, y, r * 0.86, r, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(x - 11, y + r); ctx.lineTo(x + 11, y + r); ctx.lineTo(x, y + r * 1.13);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.45)";
+          ctx.beginPath(); ctx.ellipse(x - r * 0.34, y - r * 0.4, r * 0.16, r * 0.3, -0.5, 0, Math.PI * 2); ctx.fill();
+        });
+        [-95, 0, 95].forEach(function (dx, i) {
+          ctx.fillStyle = i === 1 ? v.accent : v.gold;
+          rr(dx - 11, -278, 22, 76, 6); ctx.fill();
+          var fl = 1 + 0.22 * Math.sin(ph * Math.PI * 6 + i * 2.2);
+          ctx.fillStyle = "rgba(255,190,80,0.35)";
+          ctx.beginPath(); ctx.arc(dx, -306, 32 * fl, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffb84d";
+          ctx.beginPath();
+          ctx.moveTo(dx, -332 * fl);
+          ctx.quadraticCurveTo(dx + 13, -302, dx, -290);
+          ctx.quadraticCurveTo(dx - 13, -302, dx, -332 * fl);
+          ctx.fill();
+        });
+        ctx.fillStyle = v.cake1;
+        rr(-198, -114, 396, 114, 16); ctx.fill();
+        ctx.fillStyle = v.cake2;
+        rr(-148, -206, 296, 98, 16); ctx.fill();
+        ctx.strokeStyle = v.gold; ctx.lineWidth = 4;
+        rr(-198, -114, 396, 114, 16); ctx.stroke();
+        rr(-148, -206, 296, 98, 16); ctx.stroke();
+        var rnd = mulberry(31), i;
+        for (i = 0; i < 18; i++) {
+          var onTop = i < 8;
+          var x = (rnd() * 2 - 1) * (onTop ? 118 : 168);
+          var y = onTop ? -188 + rnd() * 52 : -92 + rnd() * 58;
+          ctx.fillStyle = i % 3 ? v.gold : v.accent;
+          ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = v.gold; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.ellipse(0, 16, 252, 24, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = v.gold;
+        ctx.fillRect(-56, 30, 112, 13);
+        ctx.beginPath(); ctx.ellipse(0, 50, 106, 14, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      function drawNoirDivider(v, y) {
+        ctx.strokeStyle = v.gold; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 158, y); ctx.lineTo(W / 2 - 30, y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(W / 2 + 30, y); ctx.lineTo(W / 2 + 158, y); ctx.stroke();
+        ctx.save();
+        ctx.translate(W / 2, y); ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = v.gold;
+        ctx.fillRect(-8, -8, 16, 16);
+        ctx.restore();
+      }
+      function drawNoirCover(ph, vi) {
+        var v = NOIR[vi], p = noirPalette(v);
+        drawNoirGround(v);
+        drawNoirFalling(v, ph);
+        ctx.fillStyle = v.gold;
+        ctx.font = "600 37px " + F_LATIN;
+        spaced(state.mode === "christmas" ? "DECEMBER 25" : (hasDate() ? dateMonoFull() : "A SPECIAL DAY"), W / 2, 152, 10);
+        if (state.mode === "christmas") drawNoirTree(W / 2, 222, 0.76, ph, v);
+        else drawNoirCake(W / 2, 582, 0.94, ph, v);
+        drawAgeSticker(p, ph);
+        ctx.fillStyle = v.ink;
+        ctx.font = "400 126px " + F_SCRIPT;
+        ctx.fillText(state.mode === "christmas" ? "Merry Christmas" : "Happy Birthday", W / 2, 706);
+        ctx.font = "900 84px " + F_SERIF;
+        spaced(state.mode === "christmas" ? "圣诞快乐" : "生日快乐", W / 2, 846, 26);
+        ctx.fillStyle = v.sub;
+        var noirTo = "致 · " + (state.to || "亲爱的朋友") + (hasDate() ? " · " + dateText() : "");
+        fitFont(noirTo, 39, "600", F_SERIF, 740);
+        ctx.fillText(noirTo, W / 2, 946);
+        drawNoirDivider(v, 1006);
+        drawHint(p, ph, 1106, "点一下，翻开看看", v.gold, true);
+        ctx.fillStyle = v.sub;
+        ctx.font = "600 28px " + F_LATIN;
+        spaced("FOR SOMEONE YOU LIKE", W / 2, 1252, 7);
+      }
+      function archPath(cx, top, w, h) {
+        var r = w / 2;
+        ctx.beginPath();
+        ctx.moveTo(cx - r, top + h);
+        ctx.lineTo(cx - r, top + r);
+        ctx.arc(cx, top + r, r, Math.PI, 0, false);
+        ctx.lineTo(cx + r, top + h);
+        ctx.closePath();
+      }
+      function drawNoirInside(ph, vi) {
+        var v = NOIR[vi], p = noirPalette(v);
+        drawNoirGround(v);
+        drawNoirFalling(v, ph);
+        ctx.fillStyle = v.gold;
+        ctx.font = "600 34px " + F_LATIN;
+        spaced(state.mode === "christmas" ? "DECEMBER 25" : (hasDate() ? dateMonoFull() : "A SPECIAL DAY"), W / 2, 140, 9);
+        /* arch frame: the photo lives here, as in the earlier version */
+        var aw = 462, ah = 512, atop = 188;
+        ctx.save();
+        archPath(W / 2, atop, aw, ah); ctx.clip();
+        ctx.fillStyle = v.arch;
+        ctx.fillRect(W / 2 - aw / 2, atop, aw, ah);
+        if (state.photo) {
+          var img = state.photo;
+          var scale = Math.max(aw / img.width, ah / img.height);
+          ctx.drawImage(img, W / 2 - img.width * scale / 2, atop + (ah - img.height * scale) / 2,
+                        img.width * scale, img.height * scale);
+        } else if (state.mode === "christmas") {
+          drawNoirTree(W / 2, atop + 66, 0.8, ph, v);
+        } else {
+          drawNoirCake(W / 2, atop + ah - 78, 0.82, ph, v);
+        }
+        ctx.restore();
+        ctx.strokeStyle = v.gold; ctx.lineWidth = 3.5;
+        archPath(W / 2, atop, aw, ah); ctx.stroke();
+        ctx.globalAlpha = 0.55; ctx.lineWidth = 1.5;
+        archPath(W / 2, atop + 13, aw - 26, ah - 26); ctx.stroke();
+        ctx.globalAlpha = 1;
+        drawAgeSticker(p, ph);
+        ctx.fillStyle = v.ink;
+        ctx.font = "400 94px " + F_SCRIPT;
+        ctx.fillText(state.mode === "christmas" ? "Merry Christmas" : "Happy Birthday", W / 2, 782);
+        ctx.font = "900 66px " + F_SERIF;
+        spaced(state.mode === "christmas" ? "圣诞快乐" : "生日快乐", W / 2, 868, 20);
+        ctx.fillStyle = v.sub;
+        var noirToIn = "致 · " + (state.to || "亲爱的朋友") + (hasDate() ? " · " + dateText() : "");
+        fitFont(noirToIn, 37, "600", F_SERIF, 740);
+        ctx.fillText(noirToIn, W / 2, 940);
+        drawMessage(p, 1024, v.ink, 740, true);
+        drawNoirDivider(v, 1212);
+        drawSender(p, 1272, v.gold, true);
+      }
+
+      var TEMPLATE_DRAW = {
+        classic: { cover: drawClassicCover, inside: drawClassicInside },
+        envelope: { cover: drawEnvelopeCover, inside: drawEnvelopeInside },
+        polaroid: { cover: drawPolaroidCover, inside: drawPolaroidInside },
+        poster: { cover: drawPosterCover, inside: drawPosterInside },
+        globe: { cover: drawGlobeCover, inside: drawGlobeInside },
+        gift: { cover: drawGiftCover, inside: drawGiftInside },
+        "noir-pine": { cover: function (ph) { drawNoirCover(ph, 0); }, inside: function (ph) { drawNoirInside(ph, 0); } },
+        "noir-wine": { cover: function (ph) { drawNoirCover(ph, 1); }, inside: function (ph) { drawNoirInside(ph, 1); } },
+        "noir-ice": { cover: function (ph) { drawNoirCover(ph, 2); }, inside: function (ph) { drawNoirInside(ph, 2); } }
+      };
+      function drawCover(ph) { (TEMPLATE_DRAW[state.template] || TEMPLATE_DRAW.classic).cover(ph); }
+      function drawInside(ph) { (TEMPLATE_DRAW[state.template] || TEMPLATE_DRAW.classic).inside(ph); }
+
+      /* ---------- flip scene: cover <-> inside around the centre axis ---------- */
+      function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      /* angleDeg: 0 = cover, 180 = inside, 360 = cover again. bg null = transparent. */
+      function drawScene(angleDeg, ph, bg) {
+        ctx.clearRect(0, 0, W, H);
+        if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); }
+        var c = Math.cos(angleDeg * Math.PI / 180);
+        var sx = Math.max(Math.abs(c), 0.001);
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.scale(sx, 1 + (1 - sx) * 0.035);
+        ctx.translate(-W / 2, -H / 2);
+        rr(0, 0, W, H, 46); ctx.clip();
+        if (c >= 0) drawCover(ph); else drawInside(ph);
+        if (sx < 0.999) {
+          ctx.fillStyle = "rgba(20,24,29," + ((1 - sx) * 0.22).toFixed(3) + ")";
+          ctx.fillRect(0, 0, W, H);
+          var grad = ctx.createLinearGradient(0, 0, W, 0);
+          grad.addColorStop(0, "rgba(255,255,255,0)");
+          grad.addColorStop(0.5, "rgba(255,255,255," + ((1 - sx) * 0.20).toFixed(3) + ")");
+          grad.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+        }
+        ctx.restore();
+      }
+
+      /* ---------- live preview with tap-to-flip ---------- */
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var startT = performance.now();
+      var angle = 0, flipFrom = 0, flipTarget = 0, flipStart = 0, flipping = false;
+      var flipBtn = document.getElementById("flipBtn");
+      function currentAngle(now) {
+        if (!flipping) return angle;
+        var t = Math.min(1, (now - flipStart) / 850);
+        if (t >= 1) { flipping = false; angle = flipTarget; return angle; }
+        return flipFrom + (flipTarget - flipFrom) * easeInOut(t);
+      }
+      function setFace(face) {
+        if (state.face === face) return;
+        state.face = face;
+        flipFrom = currentAngle(performance.now());
+        var k = Math.round(flipFrom / 180);
+        var wantOdd = face === "inside";
+        if (((k % 2) + 2) % 2 === (wantOdd ? 1 : 0)) flipTarget = k * 180;
+        else flipTarget = (k + (flipFrom >= k * 180 ? 1 : -1)) * 180;
+        flipStart = performance.now();
+        flipping = true;
+        if (reduced) { angle = flipTarget; flipping = false; }
+        flipBtn.textContent = face === "inside" ? "合上封面" : "翻开看看";
+        canvas.setAttribute("aria-label", face === "inside" ? "贺卡内页，点一下合上" : "贺卡封面，点一下翻开");
+      }
+      var userFlipped = false;
+      function toggleFace() { userFlipped = true; setFace(state.face === "inside" ? "cover" : "inside"); }
+      canvas.addEventListener("click", toggleFace);
+      canvas.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFace(); }
+      });
+      flipBtn.addEventListener("click", toggleFace);
+      function previewTick(now) {
+        var ph = reduced ? 0.18 : ((now - startT) / 1000 % LOOP) / LOOP;
+        ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+        drawScene(currentAngle(now), ph, null);
+        requestAnimationFrame(previewTick);
+      }
+      requestAnimationFrame(previewTick);
+
+      /* ---------- GIF encoder (median-cut palette + LZW) ---------- */
+      function medianCutPalette(samples, maxColors) {
+        var boxes = [samples];
+        while (boxes.length < maxColors) {
+          var bi = -1, bestRange = -1, bestCh = 0;
+          for (var i = 0; i < boxes.length; i++) {
+            if (boxes[i].length < 2) continue;
+            var mins = [255, 255, 255], maxs = [0, 0, 0];
+            for (var j = 0; j < boxes[i].length; j++) {
+              var px = boxes[i][j];
+              for (var c = 0; c < 3; c++) {
+                if (px[c] < mins[c]) mins[c] = px[c];
+                if (px[c] > maxs[c]) maxs[c] = px[c];
+              }
+            }
+            for (var c2 = 0; c2 < 3; c2++) {
+              if (maxs[c2] - mins[c2] > bestRange) { bestRange = maxs[c2] - mins[c2]; bi = i; bestCh = c2; }
+            }
+          }
+          if (bi < 0 || bestRange <= 0) break;
+          var box = boxes.splice(bi, 1)[0];
+          box.sort(function (a, b) { return a[bestCh] - b[bestCh]; });
+          var mid = box.length >> 1;
+          boxes.push(box.slice(0, mid), box.slice(mid));
+        }
+        var palette = boxes.map(function (box) {
+          var r = 0, g = 0, b = 0;
+          box.forEach(function (px) { r += px[0]; g += px[1]; b += px[2]; });
+          var n = Math.max(1, box.length);
+          return [Math.round(r / n), Math.round(g / n), Math.round(b / n)];
+        });
+        while (palette.length < 256) palette.push([0, 0, 0]);
+        return palette.slice(0, 256);
+      }
+      function lzwEncode(indices, minCodeSize) {
+        var clearCode = 1 << minCodeSize;
+        var eoiCode = clearCode + 1;
+        var codeSize, nextCode, dict;
+        var out = [], cur = 0, curBits = 0;
+        function emit(code) {
+          cur |= code << curBits;
+          curBits += codeSize;
+          while (curBits >= 8) { out.push(cur & 255); cur >>= 8; curBits -= 8; }
+        }
+        function reset() {
+          dict = new Map();
+          nextCode = eoiCode + 1;
+          codeSize = minCodeSize + 1;
+        }
+        reset();
+        emit(clearCode);
+        var prefix = indices[0];
+        for (var i = 1; i < indices.length; i++) {
+          var k = indices[i];
+          var key = prefix * 256 + k;
+          var existing = dict.get(key);
+          if (existing !== undefined) {
+            prefix = existing;
+          } else {
+            emit(prefix);
+            if (nextCode < 4096) {
+              dict.set(key, nextCode++);
+              if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+            } else {
+              emit(clearCode);
+              reset();
+            }
+            prefix = k;
+          }
+        }
+        emit(prefix);
+        emit(eoiCode);
+        if (curBits > 0) out.push(cur & 255);
+        return out;
+      }
+      function buildGif(indexedFrames, palette, w, h, delayCs) {
+        var bytes = [];
+        function pushStr(s) { for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); }
+        function push16(v) { bytes.push(v & 255, (v >> 8) & 255); }
+        pushStr("GIF89a");
+        push16(w); push16(h);
+        bytes.push(0xf7, 0, 0); /* 256-color global palette */
+        palette.forEach(function (c) { bytes.push(c[0], c[1], c[2]); });
+        pushStr("\x21\xff\x0bNETSCAPE2.0\x03\x01\x00\x00\x00");
+        indexedFrames.forEach(function (indices) {
+          bytes.push(0x21, 0xf9, 4, 0, delayCs & 255, (delayCs >> 8) & 255, 0, 0);
+          bytes.push(0x2c);
+          push16(0); push16(0); push16(w); push16(h);
+          bytes.push(0);
+          bytes.push(8); /* LZW min code size */
+          var data = lzwEncode(indices, 8);
+          for (var i = 0; i < data.length; i += 255) {
+            var chunk = data.slice(i, i + 255);
+            bytes.push(chunk.length);
+            for (var j = 0; j < chunk.length; j++) bytes.push(chunk[j]);
+          }
+          bytes.push(0);
+        });
+        bytes.push(0x3b);
+        return new Blob([new Uint8Array(bytes)], { type: "image/gif" });
+      }
+
+      /* Load the exact glyph subsets this card needs (including the customer's
+         own names and message) so previews, thumbnails and exports never fall
+         back to a system font mid-render. */
+      function ensureCardFonts() {
+        if (!document.fonts || !document.fonts.load) return Promise.resolve();
+        var sample = "圣诞快乐生日致亲爱的朋友点一下翻开看看岁" +
+          state.to + state.from + state.msg + dateText() +
+          "Merry Christmas Happy Birthday DECEMBER 25 FOR SOMEONE YOU LIKE 0123456789";
+        var specs = [
+          '120px "ZCOOL KuaiLe"',
+          '43px "LXGW WenKai Screen"',
+          '900 84px "Noto Serif SC"',
+          '600 43px "Noto Serif SC"',
+          '126px "Great Vibes"',
+          '600 37px "Cormorant Garamond"',
+          '700 92px "Cormorant Garamond"'
+        ];
+        return Promise.all(specs.map(function (spec) {
+          return document.fonts.load(spec, sample).catch(function () { return null; });
+        })).then(function () { return null; });
+      }
+
+      /* ---------- export: GIF + PNG, with long-press save sheet ---------- */
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+      }
+      var sheetMask = document.getElementById("sheetMask");
+      var sheetTitle = document.getElementById("sheetTitle");
+      var sheetHow = document.getElementById("sheetHow");
+      var resultImg = document.getElementById("resultImg");
+      var progressBox = document.getElementById("progressBox");
+      var progressBar = document.getElementById("progressBar");
+      var sheetActions = document.getElementById("sheetActions");
+      var currentFile = null, currentUrl = null;
+
+      function cardName(ext) {
+        return (state.mode === "christmas" ? "圣诞贺卡" : "生日贺卡") +
+          (state.to ? "-" + state.to.replace(/[\\/:*?"<>|]/g, "") : "") + "." + ext;
+      }
+      function showResult(blob, ext, title) {
+        if (currentUrl) URL.revokeObjectURL(currentUrl);
+        currentUrl = URL.createObjectURL(blob);
+        currentFile = new File([blob], cardName(ext), { type: blob.type });
+        resultImg.src = currentUrl;
+        resultImg.style.display = "block";
+        progressBox.style.display = "none";
+        sheetActions.style.display = "flex";
+        sheetTitle.textContent = title;
+        sheetHow.innerHTML = "<b>长按下面的图片</b>，选「保存到照片」就能存进相册；也可以点下面的按钮保存。";
+      }
+      function openSheet(title) {
+        sheetTitle.textContent = title;
+        sheetMask.classList.add("show");
+      }
+      document.getElementById("closeSheet").addEventListener("click", function () {
+        sheetMask.classList.remove("show");
+      });
+      sheetMask.addEventListener("click", function (e) {
+        if (e.target === sheetMask) sheetMask.classList.remove("show");
+      });
+      document.getElementById("shareBtn").addEventListener("click", function () {
+        if (!currentFile) return;
+        if (navigator.canShare && navigator.canShare({ files: [currentFile] })) {
+          navigator.share({ files: [currentFile] }).catch(function () {});
+        } else {
+          var a = document.createElement("a");
+          a.href = currentUrl;
+          a.download = currentFile.name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast("已开始下载；手机上也可以长按图片保存");
+        }
+      });
+
+      function gifAngle(t) {
+        if (t < 0.15) return 0;
+        if (t < 0.38) return 180 * easeInOut((t - 0.15) / 0.23);
+        if (t < 0.82) return 180;
+        return 180 + 180 * easeInOut((t - 0.82) / 0.18);
+      }
+      function renderFrame(t, w, h) {
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        var cctx = c.getContext("2d");
+        var prev = ctx;
+        ctx = cctx;
+        ctx.setTransform(w / W, 0, 0, h / H, 0, 0);
+        var noirIdx = { "noir-pine": 0, "noir-wine": 1, "noir-ice": 2 }[state.template];
+        drawScene(gifAngle(t), t, noirIdx !== undefined ? NOIR[noirIdx].bg2 : PALETTES[state.mode][state.style].deep);
+        ctx = prev;
+        return cctx.getImageData(0, 0, w, h);
+      }
+
+      var generating = false;
+      function exportGif() {
+        if (generating) return;
+        generating = true;
+        var FRAMES = 36, GW = 540, GH = 720;
+        openSheet("正在生成动图…");
+        resultImg.style.display = "none";
+        sheetActions.style.display = "none";
+        progressBox.style.display = "block";
+        progressBar.style.width = "2%";
+        sheetHow.textContent = "封面会自己翻开，正在一帧帧画好，稍等几秒。";
+        var framesData = [];
+        var step = 0;
+        function nextFrame() {
+          if (step < FRAMES) {
+            framesData.push(renderFrame(step / FRAMES, GW, GH));
+            step++;
+            progressBar.style.width = Math.round((step / FRAMES) * 55) + "%";
+            setTimeout(nextFrame, 0);
+            return;
+          }
+          setTimeout(quantize, 0);
+        }
+        function quantize() {
+          var samples = [];
+          [0, 8, 16, 26].forEach(function (fi) {
+            var d = framesData[fi].data;
+            for (var i = 0; i < d.length; i += 16) samples.push([d[i], d[i + 1], d[i + 2]]);
+          });
+          var palette = medianCutPalette(samples, 256);
+          var cache = new Map();
+          function nearest(r, g, b) {
+            var key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+            var hit = cache.get(key);
+            if (hit !== undefined) return hit;
+            var best = 0, bestD = Infinity;
+            for (var i = 0; i < 256; i++) {
+              var dr = r - palette[i][0], dg = g - palette[i][1], db = b - palette[i][2];
+              var dist = dr * dr + dg * dg + db * db;
+              if (dist < bestD) { bestD = dist; best = i; }
+            }
+            cache.set(key, best);
+            return best;
+          }
+          var indexed = [];
+          var fi = 0;
+          function nextIndex() {
+            if (fi < FRAMES) {
+              var d = framesData[fi].data;
+              var idx = new Uint8Array(GW * GH);
+              for (var px = 0, j = 0; px < idx.length; px++, j += 4) {
+                idx[px] = nearest(d[j], d[j + 1], d[j + 2]);
+              }
+              indexed.push(idx);
+              fi++;
+              progressBar.style.width = Math.round(55 + (fi / FRAMES) * 40) + "%";
+              setTimeout(nextIndex, 0);
+              return;
+            }
+            setTimeout(function () {
+              try {
+                var blob = buildGif(indexed, palette, GW, GH, 13);
+                progressBar.style.width = "100%";
+                generating = false;
+                showResult(blob, "gif", "动图做好啦");
+              } catch (e) {
+                generating = false;
+                sheetMask.classList.remove("show");
+                showToast("动图生成失败，再点一次试试");
+              }
+            }, 0);
+          }
+          nextIndex();
+        }
+        ensureCardFonts().then(nextFrame);
+      }
+      function exportPng() {
+        ensureCardFonts().then(function () { renderPng(); });
+      }
+      function renderPng() {
+        var c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        var cctx = c.getContext("2d");
+        var prev = ctx;
+        ctx = cctx;
+        if (state.face === "inside") drawInside(0.18); else drawCover(0.18);
+        ctx = prev;
+        openSheet("静态图做好啦");
+        c.toBlob(function (blob) {
+          if (!blob) { sheetMask.classList.remove("show"); showToast("生成失败，再点一次试试"); return; }
+          showResult(blob, "png", "静态图做好啦");
+        }, "image/png");
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".js-gif"), function (b) {
+        b.addEventListener("click", exportGif);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".js-png"), function (b) {
+        b.addEventListener("click", exportPng);
+      });
+
+      function copyMsg() {
+        var text = (state.to ? state.to + "，" : "") + state.msg + (state.from ? "\n—— " + state.from : "");
+        function done() { showToast("祝福语已复制"); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { showToast("复制失败，长按祝福语手动复制"); }
+          ta.remove();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else fallback();
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".js-copy"), function (b) {
+        b.addEventListener("click", copyMsg);
+      });
+
+      /* ---------- generated card link ----------
+         The whole card (mode, template, palette, names, message, age, date)
+         is packed into one ?c= parameter, so the recipient opens the same
+         page and lands straight on the finished card with no editor.
+         A photo cannot fit in a link, so that case is called out in the
+         sheet and pointed at the GIF export instead of silently dropping it. */
+      /* Compact code, kept as short as the card allows:
+         head = mode(c/b) + template index + palette index, then dot-joined
+         fields [to, from, message, age, date, date-format]. Names and a
+         hand-written message are base64url of their UTF-8 bytes; a preset
+         message is just "p<index>" and the default preset, empty fields
+         and trailing defaults are omitted entirely. A typical card (names
+         + preset blessing) codes to about twenty characters. */
+      var TEMPLATE_IDS = ["classic", "envelope", "polaroid", "poster", "globe", "gift", "noir-pine", "noir-wine", "noir-ice"];
+      function encText(text) {
+        if (!text) return "";
+        var bytes = new TextEncoder().encode(text);
+        var bin = "";
+        bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+      function decText(code) {
+        if (!code) return "";
+        try {
+          var b64 = code.replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) b64 += "=";
+          var bin = atob(b64);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return new TextDecoder().decode(bytes);
+        } catch (e) { return ""; }
+      }
+      function encodeCard() {
+        var tpl = TEMPLATE_IDS.indexOf(state.template);
+        var head = (state.mode === "birthday" ? "b" : "c") + (tpl === -1 ? 0 : tpl) + state.style;
+        var presetIdx = PRESETS[state.mode].indexOf(state.msg);
+        var msgPart = presetIdx === 0 ? "" : presetIdx > 0 ? "p" + presetIdx : "~" + encText(state.msg);
+        var parts = [head, encText(state.to), encText(state.from), msgPart];
+        if (state.mode === "birthday") {
+          var df = ["md", "ymd", "mdw"].indexOf(state.dateFormat);
+          parts.push(state.age || "", state.date ? state.date.replace(/-/g, "") : "",
+                     state.date && df > 0 ? String(df) : "");
+        }
+        while (parts.length > 1 && parts[parts.length - 1] === "") parts.pop();
+        return parts.join(".");
+      }
+      function decodeCard(code) {
+        var m = /^([cb])([0-8])([0-2])(\..*)?$/.exec(code || "");
+        if (m) {
+          var mode = m[1] === "b" ? "birthday" : "christmas";
+          var parts = code.split(".");
+          var msgPart = parts[3] || "";
+          var msg = msgPart === "" ? PRESETS[mode][0]
+            : /^p[0-3]$/.test(msgPart) ? PRESETS[mode][Number(msgPart[1])]
+            : decText(msgPart.charAt(0) === "~" ? msgPart.slice(1) : msgPart);
+          var datePart = parts[5] || "";
+          return {
+            mode: mode,
+            template: TEMPLATE_IDS[Number(m[2])],
+            style: Number(m[3]),
+            to: decText(parts[1]).slice(0, 12),
+            from: decText(parts[2]).slice(0, 12),
+            age: (parts[4] || "").replace(/[^0-9]/g, "").slice(0, 3),
+            date: /^\d{8}$/.test(datePart)
+              ? datePart.slice(0, 4) + "-" + datePart.slice(4, 6) + "-" + datePart.slice(6, 8) : "",
+            dateFormat: ["md", "ymd", "mdw"][Number(parts[6])] || "md",
+            msg: msg.slice(0, 120)
+          };
+        }
+        /* links generated before the compact code: base64url JSON */
+        try {
+          var p = JSON.parse(decText(code));
+          if (!p || typeof p !== "object") return null;
+          var oldMode = p.m === "b" ? "birthday" : "christmas";
+          return {
+            mode: oldMode,
+            template: TEMPLATE_IDS.indexOf(p.t) !== -1 ? p.t : "classic",
+            style: [0, 1, 2].indexOf(p.s) !== -1 ? p.s : 0,
+            to: typeof p.to === "string" ? p.to.slice(0, 12) : "",
+            from: typeof p.fr === "string" ? p.fr.slice(0, 12) : "",
+            age: typeof p.age === "string" ? p.age.replace(/[^0-9]/g, "").slice(0, 3) : "",
+            date: typeof p.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.d) ? p.d : "",
+            dateFormat: ["md", "ymd", "mdw"].indexOf(p.df) !== -1 ? p.df : "md",
+            msg: typeof p.msg === "string" && p.msg ? p.msg.slice(0, 120) : PRESETS[oldMode][0]
+          };
+        } catch (e) { return null; }
+      }
+      /* The card page always runs inside a frame whose own address is an
+         internal, sign-in-only URL — building the recipient link from it
+         hands the recipient an "unauthorized" page. Always build from the
+         fixed public address instead, wherever the card was edited, with
+         the card code in a single ?c= parameter. */
+      var PUBLIC_CARD_URL = "https://chenliansen293-cpu.github.io/card-site/";
+      function buildCardLink() {
+        return PUBLIC_CARD_URL + "?c=" + encodeCard();
+      }
+      function copyText(text, okText) {
+        function fallback() {
+          var ta = document.getElementById("linkBox");
+          ta.focus(); ta.select();
+          try { document.execCommand("copy"); showToast(okText); }
+          catch (e) { showToast("复制失败，长按上面的链接手动复制"); }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast(okText); }, fallback);
+        } else fallback();
+      }
+      var linkMask = document.getElementById("linkMask");
+      var linkBox = document.getElementById("linkBox");
+      function openLinkSheet() {
+        var link = buildCardLink();
+        linkBox.value = link;
+        document.getElementById("photoWarn").classList.toggle("show", !!state.photo);
+        document.getElementById("linkHow").textContent =
+          "把链接复制发给 TA，对方点开直接看到这张贺卡，点一下就能翻开，不用填任何东西。" +
+          (PRESETS[state.mode].indexOf(state.msg) === -1 && state.msg.length > 40
+            ? "自己写的祝福越长，链接就越长；想让链接短一点，可以换一句现成的祝福。"
+            : "");
+        linkMask.classList.add("show");
+        copyText(link, "链接已复制，粘贴发给 TA 就行");
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".js-link"), function (b) {
+        b.addEventListener("click", openLinkSheet);
+      });
+      document.getElementById("copyLinkBtn").addEventListener("click", function () {
+        copyText(linkBox.value, "链接已复制，粘贴发给 TA 就行");
+      });
+      document.getElementById("closeLink").addEventListener("click", function () {
+        linkMask.classList.remove("show");
+      });
+      linkMask.addEventListener("click", function (e) {
+        if (e.target === linkMask) linkMask.classList.remove("show");
+      });
+      /* recipient view: card only, editor hidden; auto-opens once so the
+         message is seen even without a tap */
+      function enterRecipient() {
+        document.body.classList.add("recipient");
+        document.getElementById("recipientTitle").textContent =
+          (state.from ? state.from + " 给你准备了" : "给你准备了") +
+          (state.mode === "christmas" ? "一份圣诞惊喜" : "一份生日惊喜");
+        document.getElementById("recipientSub").textContent =
+          (state.to ? "致 " + state.to + " · " : "") + "点一下贺卡，翻开看看";
+        window.scrollTo(0, 0);
+        userFlipped = false;
+        if (state.face !== "cover") setFace("cover");
+        if (!reduced) {
+          setTimeout(function () {
+            if (document.body.classList.contains("recipient") && !userFlipped && state.face === "cover") {
+              setFace("inside");
+            }
+          }, 1600);
+        }
+      }
+      document.getElementById("previewLinkBtn").addEventListener("click", function () {
+        linkMask.classList.remove("show");
+        enterRecipient();
+      });
+      document.getElementById("makeOwnBtn").addEventListener("click", function () {
+        document.body.classList.remove("recipient");
+        try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
+        window.scrollTo(0, 0);
+        showToast("改成你自己的，再生成链接发出去");
+      });
+
+      /* ---------- editor wiring ---------- */
+      var swatchBox = document.getElementById("swatches");
+      function ginghamCss(p) {
+        return "repeating-linear-gradient(0deg," + p.band + " 0 11px,transparent 11px 22px)," +
+               "repeating-linear-gradient(90deg," + p.band + " 0 11px,transparent 11px 22px)," +
+               "linear-gradient(160deg," + (p.card1 || p.base) + "," + (p.card2 || p.base) + ")";
+      }
+      function renderSwatches() {
+        swatchBox.innerHTML = "";
+        PALETTES[state.mode].forEach(function (p, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "swatch";
+          b.setAttribute("aria-pressed", i === state.style ? "true" : "false");
+          b.innerHTML = '<span class="chip" style="background:' + ginghamCss(p) + '"></span><span class="name">' + p.name + "</span>";
+          b.addEventListener("click", function () { state.style = i; renderSwatches(); refreshTemplateThumbs(); });
+          swatchBox.appendChild(b);
+        });
+      }
+      var chipsBox = document.getElementById("presetChips");
+      var msgInput = document.getElementById("msgInput");
+      function renderChips() {
+        chipsBox.innerHTML = "";
+        PRESETS[state.mode].forEach(function (text, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip-btn";
+          b.textContent = "祝福 " + (i + 1);
+          b.title = text;
+          b.setAttribute("aria-pressed", state.msg === text ? "true" : "false");
+          b.addEventListener("click", function () { state.msg = text; msgInput.value = text; renderChips(); setFace("inside"); });
+          chipsBox.appendChild(b);
+        });
+      }
+      var TEMPLATES = [
+        { id: "classic", name: "经典翻页", desc: "蝴蝶结封面" },
+        { id: "envelope", name: "信封", desc: "拆开一封信" },
+        { id: "polaroid", name: "拍立得", desc: "照片做主角" },
+        { id: "poster", name: "大图海报", desc: "整版大标题" },
+        { id: "globe", name: "水晶球", desc: "雪花玻璃球" },
+        { id: "gift", name: "礼盒", desc: "拆礼物惊喜" },
+        { id: "noir-pine", name: "松林金", desc: "深绿金边典藏", fixed: true },
+        { id: "noir-wine", name: "酒红夜", desc: "酒红金边典藏", fixed: true },
+        { id: "noir-ice", name: "雪松金", desc: "冰绿金边典藏", fixed: true }
+      ];
+      var templateBox = document.getElementById("templates");
+      function renderTemplates() {
+        templateBox.innerHTML = "";
+        TEMPLATES.forEach(function (t) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "template-btn";
+          b.dataset.template = t.id;
+          b.setAttribute("aria-pressed", state.template === t.id ? "true" : "false");
+          b.setAttribute("aria-label", "形式：" + t.name);
+          var thumb = document.createElement("canvas");
+          thumb.width = 216; thumb.height = 288;
+          thumb.setAttribute("aria-hidden", "true");
+          var name = document.createElement("span");
+          name.className = "t-name"; name.textContent = t.name;
+          var desc = document.createElement("span");
+          desc.className = "t-desc"; desc.textContent = t.desc;
+          b.appendChild(thumb); b.appendChild(name); b.appendChild(desc);
+          b.addEventListener("click", function () {
+            state.template = t.id;
+            Array.prototype.forEach.call(templateBox.children, function (el) {
+              el.setAttribute("aria-pressed", el.dataset.template === t.id ? "true" : "false");
+            });
+            setFace("cover");
+            showToast(t.fixed
+              ? "已换成「" + t.name + "」，这款是固定配色，点贺卡翻开看看内页"
+              : "已换成「" + t.name + "」，点贺卡翻开看看内页");
+          });
+          templateBox.appendChild(b);
+        });
+        refreshTemplateThumbs();
+      }
+      function refreshTemplateThumbs() {
+        if (!templateBox || !templateBox.children.length) return;
+        var prevCtx = ctx, prevTemplate = state.template;
+        Array.prototype.forEach.call(templateBox.children, function (btn) {
+          var thumb = btn.querySelector("canvas");
+          if (!thumb) return;
+          ctx = thumb.getContext("2d");
+          state.template = btn.dataset.template;
+          ctx.setTransform(thumb.width / W, 0, 0, thumb.height / H, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+          drawCover(0.18);
+        });
+        ctx = prevCtx;
+        state.template = prevTemplate;
+      }
+      function setMode(mode) {
+        if (state.mode === mode) return;
+        var wasPreset = PRESETS[state.mode].indexOf(state.msg) !== -1;
+        state.mode = mode;
+        document.body.dataset.mode = mode;
+        document.getElementById("modeChristmas").setAttribute("aria-pressed", mode === "christmas" ? "true" : "false");
+        document.getElementById("modeBirthday").setAttribute("aria-pressed", mode === "birthday" ? "true" : "false");
+        document.getElementById("headline").innerHTML = mode === "christmas" ? "给 TA 准备一份<br />圣诞惊喜" : "给 TA 准备一份<br />生日惊喜";
+        if (wasPreset) { state.msg = PRESETS[mode][0]; msgInput.value = state.msg; }
+        renderSwatches();
+        renderChips();
+        refreshTemplateThumbs();
+      }
+      document.getElementById("modeChristmas").addEventListener("click", function () { setMode("christmas"); });
+      document.getElementById("modeBirthday").addEventListener("click", function () { setMode("birthday"); });
+      document.getElementById("toInput").addEventListener("input", function (e) { state.to = e.target.value.trim(); });
+      document.getElementById("fromInput").addEventListener("input", function (e) { state.from = e.target.value.trim(); });
+      document.getElementById("ageInput").addEventListener("input", function (e) {
+        state.age = e.target.value.replace(/[^0-9]/g, "").slice(0, 3);
+      });
+      var dateInput = document.getElementById("dateInput");
+      var clearDateBtn = document.getElementById("clearDate");
+      dateInput.addEventListener("change", function () {
+        state.date = dateInput.value || "";
+        clearDateBtn.style.display = state.date ? "inline-block" : "none";
+        refreshTemplateThumbs();
+        if (state.date) showToast("日期已印上贺卡，点贺卡翻开看看内页");
+      });
+      clearDateBtn.addEventListener("click", function () {
+        state.date = "";
+        dateInput.value = "";
+        clearDateBtn.style.display = "none";
+        refreshTemplateThumbs();
+        showToast("日期已清除");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-date-format]"), function (b) {
+        b.addEventListener("click", function () {
+          state.dateFormat = b.dataset.dateFormat;
+          Array.prototype.forEach.call(document.querySelectorAll("[data-date-format]"), function (el) {
+            el.setAttribute("aria-pressed", el === b ? "true" : "false");
+          });
+          refreshTemplateThumbs();
+        });
+      });
+      msgInput.addEventListener("focus", function () { setFace("inside"); });
+      msgInput.addEventListener("input", function (e) { state.msg = e.target.value; renderChips(); });
+      document.getElementById("shuffleBtn").addEventListener("click", function () {
+        var list = PRESETS[state.mode];
+        var next = list[Math.floor(Math.random() * list.length)];
+        if (next === state.msg) next = list[(list.indexOf(next) + 1) % list.length];
+        state.msg = next;
+        msgInput.value = next;
+        renderChips();
+        setFace("inside");
+      });
+
+      var photoInput = document.getElementById("photoInput");
+      var removePhoto = document.getElementById("removePhoto");
+      var photoLabel = document.getElementById("photoLabel");
+      photoInput.addEventListener("change", function () {
+        var file = photoInput.files && photoInput.files[0];
+        if (!file) return;
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          state.photo = img;
+          removePhoto.style.display = "inline-block";
+          photoLabel.textContent = "换一张照片";
+          refreshTemplateThumbs();
+          setFace("inside");
+          showToast("照片已贴上贺卡");
+        };
+        img.onerror = function () { showToast("这张照片读不出来，换一张试试"); };
+        img.src = url;
+      });
+      removePhoto.addEventListener("click", function () {
+        state.photo = null;
+        photoInput.value = "";
+        removePhoto.style.display = "none";
+        photoLabel.textContent = "＋ 添加一张照片";
+        refreshTemplateThumbs();
+      });
+
+      /* opened from a generated link (?c=…#c=…): restore the card, sync
+         the (hidden) editor to it, and show the recipient view. The code
+         is read from the query first, then the fragment, in case only one
+         of them made it through to this frame. */
+      var fromLink = null;
+      try {
+        var code = new URLSearchParams(window.location.search).get("c");
+        if (!code && window.location.hash.length > 1) {
+          code = new URLSearchParams(window.location.hash.slice(1)).get("c");
+        }
+        if (code) fromLink = decodeCard(code);
+      } catch (e) { fromLink = null; }
+      if (fromLink) {
+        state.mode = fromLink.mode;
+        state.template = fromLink.template;
+        state.style = fromLink.style;
+        state.to = fromLink.to;
+        state.from = fromLink.from;
+        state.age = fromLink.age;
+        state.date = fromLink.date;
+        state.dateFormat = fromLink.dateFormat;
+        state.msg = fromLink.msg;
+        document.body.dataset.mode = state.mode;
+        document.getElementById("modeChristmas").setAttribute("aria-pressed", state.mode === "christmas" ? "true" : "false");
+        document.getElementById("modeBirthday").setAttribute("aria-pressed", state.mode === "birthday" ? "true" : "false");
+        document.getElementById("headline").innerHTML = state.mode === "christmas" ? "给 TA 准备一份<br />圣诞惊喜" : "给 TA 准备一份<br />生日惊喜";
+        document.getElementById("toInput").value = state.to;
+        document.getElementById("fromInput").value = state.from;
+        document.getElementById("ageInput").value = state.age;
+        dateInput.value = state.date;
+        clearDateBtn.style.display = state.date ? "inline-block" : "none";
+        Array.prototype.forEach.call(document.querySelectorAll("[data-date-format]"), function (el) {
+          el.setAttribute("aria-pressed", el.dataset.dateFormat === state.dateFormat ? "true" : "false");
+        });
+      }
+      msgInput.value = state.msg;
+      renderSwatches();
+      renderChips();
+      renderTemplates();
+      ensureCardFonts().then(function () { refreshTemplateThumbs(); });
+      if (fromLink) enterRecipient();
+    </script>
+  </body>
+</html>
