@@ -153,11 +153,16 @@
       .recipient-head .recipient-title { font-size: 34px; margin: 8px 0 6px; }
       .recipient-head p { color: var(--page-muted); margin: 0; font-size: 15px; line-height: 1.6; }
       body.recipient .recipient-head { display: block; }
-      body.recipient .editor-col, body.recipient .template-picker, body.recipient .js-link, body.recipient .dl-note { display: none; }
+      /* recipient sees the card and the flip control only — no editor,
+         no save / copy / make-your-own entry points */
+      body.recipient .editor-col, body.recipient .template-picker, body.recipient .js-link, body.recipient .dl-note,
+      body.recipient .preview-col .actions, body.recipient .js-copy { display: none; }
       body.recipient .wrap { grid-template-columns: minmax(0, 470px); justify-content: center; }
       body.recipient .preview-col { position: static; }
-      .recipient-only { display: none; }
-      body.recipient .recipient-only { display: inline-block; }
+      /* seller-only way back from previewing the recipient view;
+         never shown when the page is opened from a card link */
+      .preview-only { display: none; }
+      body.previewing .preview-only { display: inline-block; }
       /* generated-link sheet */
       .link-box {
         width: 100%; border: 1px solid #d9c8a3; border-radius: 14px;
@@ -309,7 +314,7 @@
         <div class="copy-row">
           <button class="link-btn" id="flipBtn" type="button">翻开看看</button>
           <button class="link-btn js-copy" type="button">复制祝福语</button>
-          <button class="link-btn recipient-only" id="makeOwnBtn" type="button">我也做一张</button>
+          <button class="link-btn preview-only" id="previewBackBtn" type="button">返回编辑</button>
         </div>
         <div class="template-picker">
           <div class="picker-label"><b>选一种形式</b><span>9 款，封面和内页都不一样</span></div>
@@ -2346,8 +2351,9 @@
       });
       /* recipient view: card only, editor hidden; auto-opens once so the
          message is seen even without a tap */
-      function enterRecipient() {
+      function enterRecipient(isPreview) {
         document.body.classList.add("recipient");
+        document.body.classList.toggle("previewing", !!isPreview);
         document.getElementById("recipientTitle").textContent =
           (state.from ? state.from + " 给你准备了" : "给你准备了") +
           (state.mode === "christmas" ? "一份圣诞惊喜" : "一份生日惊喜");
@@ -2366,13 +2372,12 @@
       }
       document.getElementById("previewLinkBtn").addEventListener("click", function () {
         linkMask.classList.remove("show");
-        enterRecipient();
+        enterRecipient(true);
       });
-      document.getElementById("makeOwnBtn").addEventListener("click", function () {
-        document.body.classList.remove("recipient");
-        try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
+      /* only reachable from the seller's own preview, never from a card link */
+      document.getElementById("previewBackBtn").addEventListener("click", function () {
+        document.body.classList.remove("recipient", "previewing");
         window.scrollTo(0, 0);
-        showToast("改成你自己的，再生成链接发出去");
       });
 
       /* ---------- editor wiring ---------- */
