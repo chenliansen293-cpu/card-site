@@ -2615,8 +2615,26 @@
       function codeUnlocked() {
         try { return sessionStorage.getItem("cardCodeUnlocked") === "1"; } catch (e) { return false; }
       }
+      function cardFingerprint() {
+        return [state.mode, state.template, state.style, state.to, state.from,
+                state.msg, state.age, state.date, state.dateFormat,
+                state.photo ? state.photo.width + "x" + state.photo.height : ""].join("|");
+      }
       function requireCode(action) {
-        if (codeUnlocked()) return true;
+        if (codeUnlocked()) {
+          var bound = null;
+          try { bound = sessionStorage.getItem("cardCodeBound"); } catch (e) {}
+          if (!bound) {
+            try { sessionStorage.setItem("cardCodeBound", cardFingerprint()); } catch (e) {}
+            return true;
+          }
+          if (bound === cardFingerprint()) return true;
+          try {
+            sessionStorage.removeItem("cardCodeUnlocked");
+            sessionStorage.removeItem("cardCodeBound");
+          } catch (e) {}
+          showToast("一个兑换码只能做一张贺卡，换名字或祝福需要新的兑换码");
+        }
         pendingAction = action;
         document.getElementById("codeError").style.display = "none";
         document.getElementById("codeMask").classList.add("show");
