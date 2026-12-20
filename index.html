@@ -98,7 +98,12 @@
         align-items: start;
       }
       .preview-col { position: sticky; top: 22px; }
-      .card-stage { transform: rotate(-0.6deg); }
+      .card-stage { transform: rotate(-0.6deg); position: relative; perspective: 1100px; }
+      .card-stage #card { transform-style: preserve-3d; transition: transform .18s ease-out; will-change: transform; }
+      .card-shine { position: absolute; inset: 0; border-radius: 26px; pointer-events: none; opacity: 0; transition: opacity .25s;
+        background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,236,180,.38), rgba(255,255,255,.10) 38%, transparent 62%),
+                    linear-gradient(115deg, transparent 30%, rgba(255,215,130,.16) 48%, transparent 62%); mix-blend-mode: screen; }
+      .card-stage.tilting .card-shine { opacity: 1; }
       #card {
         display: block; width: 100%; height: auto; cursor: pointer;
         filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.45)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
@@ -304,6 +309,7 @@
         </div>
         <div class="card-stage">
           <canvas id="card" width="864" height="1152" tabindex="0" role="button" aria-label="贺卡封面，点一下翻开"></canvas>
+          <div class="card-shine" aria-hidden="true"></div>
         </div>
         <div class="actions">
           <button class="btn-primary js-gif" type="button">保存动图 GIF</button>
@@ -394,6 +400,17 @@
               <button class="btn-ghost" type="button" id="removePhoto">移除照片</button>
               <span class="photo-hint">照片会放进内页，典藏款会放进拱形框里。照片带不进链接，带照片请保存动图发送</span>
             </div>
+          </div>
+
+          <div class="group">
+            <span class="label">定制视频（赠送）</span>
+            <div class="chips" id="videoThemeChips" style="margin-top:0">
+              <button type="button" class="chip-btn" data-video-theme="snow" aria-pressed="true">雪夜圣诞</button>
+              <button type="button" class="chip-btn" data-video-theme="party" aria-pressed="false">生日派对</button>
+              <button type="button" class="chip-btn" data-video-theme="stars" aria-pressed="false">星空告白</button>
+            </div>
+            <button class="btn-link js-video" type="button" style="margin-top:12px">生成定制视频</button>
+            <p class="date-hint">用你填的名字、祝福和照片生成一段约6秒的竖版视频，和贺卡一起发给TA。生成需要兑换码，和贺卡共用同一个码。</p>
           </div>
 
           <div style="margin:4px 0 12px">
@@ -490,7 +507,7 @@
           "愿你像星星一样，有棱有角，还会发光。生日快乐！"
         ]
       };
-      var state = { mode: "christmas", style: 0, template: "classic", face: "cover", to: "", from: "", age: "", date: "", dateFormat: "md", msg: PRESETS.christmas[0], photo: null };
+      var state = { mode: "christmas", style: 0, template: "classic", face: "cover", to: "", from: "", age: "", date: "", dateFormat: "md", msg: PRESETS.christmas[0], photo: null, videoTheme: "snow" };
 
       /* birthday date, printed on the card when set (birthday mode only) */
       var MONTHS_EN = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -2553,6 +2570,7 @@
         var img = new Image();
         img.onload = function () {
           state.photo = img;
+          state.photoKey = file.name + ":" + file.size + ":" + file.lastModified;
           removePhoto.style.display = "inline-block";
           photoLabel.textContent = "换一张照片";
           refreshTemplateThumbs();
@@ -2617,8 +2635,8 @@
       }
       function cardFingerprint() {
         return [state.mode, state.template, state.style, state.to, state.from,
-                state.msg, state.age, state.date, state.dateFormat,
-                state.photo ? state.photo.width + "x" + state.photo.height : ""].join("|");
+                state.msg, state.age, state.date, state.dateFormat, state.videoTheme,
+                state.photo ? (state.photoKey || state.photo.width + "x" + state.photo.height) : ""].join("|");
       }
       function requireCode(action) {
         if (codeUnlocked()) {
@@ -2672,6 +2690,130 @@
         showToast("兑换成功，可以生成贺卡了");
         var action = pendingAction; pendingAction = null;
         if (action) action();
+      });
+
+      /* ---------- 3D tilt + foil shine ---------- */
+      (function () {
+        var stage = document.querySelector(".card-stage");
+        var cardEl = document.getElementById("card");
+        if (!stage || !cardEl) return;
+        function move(e) {
+          var r = stage.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          x = Math.max(0, Math.min(1, x)); y = Math.max(0, Math.min(1, y));
+          stage.classList.add("tilting");
+          stage.style.setProperty("--mx", (x * 100) + "%");
+          stage.style.setProperty("--my", (y * 100) + "%");
+          cardEl.style.transform = "rotateY(" + ((x - .5) * 16) + "deg) rotateX(" + ((.5 - y) * 12) + "deg) scale(1.015)";
+        }
+        function leave() { stage.classList.remove("tilting"); cardEl.style.transform = ""; }
+        stage.addEventListener("pointermove", move);
+        stage.addEventListener("pointerleave", leave);
+        stage.addEventListener("pointercancel", leave);
+      })();
+
+      /* ---------- custom video themes ---------- */
+      Array.prototype.forEach.call(document.querySelectorAll("[data-video-theme]"), function (b) {
+        b.addEventListener("click", function () {
+          state.videoTheme = b.dataset.videoTheme;
+          Array.prototype.forEach.call(document.querySelectorAll("[data-video-theme]"), function (x) {
+            x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          });
+        });
+      });
+      function wrapText(ctx, text, maxWidth) {
+        var lines = [], line = "";
+        String(text || "").split("").forEach(function (ch) {
+          if (ctx.measureText(line + ch).width > maxWidth && line) { lines.push(line); line = ch; }
+          else line += ch;
+        });
+        if (line) lines.push(line);
+        return lines.slice(0, 5);
+      }
+      function exportVideo() {
+        if (!requireCode(exportVideo)) return;
+        var cv = document.createElement("canvas"); cv.width = 720; cv.height = 1280;
+        var ctx = cv.getContext("2d");
+        if (!cv.captureStream || typeof MediaRecorder === "undefined") {
+          showToast("这个浏览器生成不了视频，请用保存动图 GIF 代替");
+          return;
+        }
+        var mime = ["video/mp4", "video/webm;codecs=vp9", "video/webm"].filter(function (m) {
+          try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; }
+        })[0];
+        if (!mime) { showToast("这个浏览器生成不了视频，请用保存动图 GIF 代替"); return; }
+        var theme = state.videoTheme;
+        var parts = [];
+        for (var i = 0; i < 130; i++) parts.push({ x: Math.random() * 720, y: Math.random() * 1280,
+          r: 1.5 + Math.random() * 3.5, v: .4 + Math.random() * 1.4, ph: Math.random() * 6.28 });
+        var stream = cv.captureStream(30);
+        var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5000000 });
+        var chunks = [];
+        rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = function () {
+          var blob = new Blob(chunks, { type: mime });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = "定制视频." + (mime.indexOf("mp4") > -1 ? "mp4" : "webm");
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          showToast("视频生成好了，已开始下载");
+        };
+        showToast("正在生成视频，约6秒，别关页面");
+        rec.start(200);
+        var start = performance.now(), DUR = 6000;
+        function frame(now) {
+          var t = Math.min(1, (now - start) / DUR);
+          var g = ctx.createLinearGradient(0, 0, 0, 1280);
+          if (theme === "party") { g.addColorStop(0, "#3b1454"); g.addColorStop(1, "#8e2a5c"); }
+          else if (theme === "stars") { g.addColorStop(0, "#07122e"); g.addColorStop(1, "#1d2f63"); }
+          else { g.addColorStop(0, "#0d2b1d"); g.addColorStop(1, "#17452f"); }
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 720, 1280);
+          parts.forEach(function (pt) {
+            pt.y += pt.v; pt.x += Math.sin(now / 700 + pt.ph) * .5;
+            if (pt.y > 1290) { pt.y = -10; pt.x = Math.random() * 720; }
+            ctx.globalAlpha = theme === "stars" ? .45 + .55 * Math.abs(Math.sin(now / 500 + pt.ph)) : .9;
+            ctx.fillStyle = theme === "party" ? ["#ffd166", "#ff7aa2", "#8be9fd", "#c3fae8"][Math.floor(pt.ph) % 4] : "#ffffff";
+            ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, 6.29); ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+          var fade = Math.min(1, t * 3), rise = (1 - fade) * 36;
+          ctx.textAlign = "center";
+          ctx.fillStyle = "rgba(255,220,150," + fade + ")";
+          ctx.font = "600 30px Georgia, serif";
+          ctx.fillText(theme === "party" ? "HAPPY BIRTHDAY" : theme === "stars" ? "FOR YOU" : "MERRY CHRISTMAS", 360, 190 + rise);
+          ctx.fillStyle = "rgba(255,250,238," + fade + ")";
+          ctx.font = "700 74px 'PingFang SC', sans-serif";
+          ctx.fillText(state.to ? "给 " + state.to : "给你", 360, 300 + rise);
+          if (state.photo) {
+            var pw = 380, ph2 = 380, px = 170, py = 380;
+            ctx.save();
+            ctx.beginPath(); ctx.roundRect(px, py, pw, ph2, 36); ctx.clip();
+            var sc = Math.max(pw / state.photo.width, ph2 / state.photo.height);
+            ctx.drawImage(state.photo, px + (pw - state.photo.width * sc) / 2,
+                          py + (ph2 - state.photo.height * sc) / 2,
+                          state.photo.width * sc, state.photo.height * sc);
+            ctx.restore();
+            ctx.strokeStyle = "rgba(242,193,78,.9)"; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.roundRect(px, py, pw, ph2, 36); ctx.stroke();
+          }
+          var fade2 = Math.max(0, Math.min(1, (t - .25) * 3));
+          ctx.fillStyle = "rgba(255,250,238," + fade2 + ")";
+          ctx.font = "42px 'PingFang SC', sans-serif";
+          wrapText(ctx, state.msg, 560).forEach(function (ln, idx) {
+            ctx.fillText(ln, 360, (state.photo ? 880 : 620) + idx * 62);
+          });
+          var fade3 = Math.max(0, Math.min(1, (t - .55) * 3));
+          ctx.fillStyle = "rgba(255,220,150," + fade3 + ")";
+          ctx.font = "36px 'PingFang SC', sans-serif";
+          if (state.from) ctx.fillText("— " + state.from, 360, 1160);
+          if (t < 1) requestAnimationFrame(frame);
+          else setTimeout(function () { try { rec.stop(); } catch (e) {} }, 150);
+        }
+        requestAnimationFrame(frame);
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".js-video"), function (b) {
+        b.addEventListener("click", exportVideo);
       });
       msgInput.value = state.msg;
       renderSwatches();
