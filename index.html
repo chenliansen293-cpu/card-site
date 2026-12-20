@@ -2604,7 +2604,7 @@
       var templateBox = document.getElementById("templates");
       function renderTemplates() {
         templateBox.innerHTML = "";
-        TEMPLATES.forEach(function (t) {
+        TEMPLATES.filter(function (t) { return !(state.mode === "birthday" && t.id === "party"); }).forEach(function (t) {
           var b = document.createElement("button");
           b.type = "button";
           b.className = "template-btn";
@@ -2657,6 +2657,8 @@
         document.getElementById("modeBirthday").setAttribute("aria-pressed", mode === "birthday" ? "true" : "false");
         document.getElementById("headline").innerHTML = mode === "christmas" ? "给 TA 准备一份<br />圣诞惊喜" : "给 TA 准备一份<br />生日惊喜";
         if (wasPreset) { state.msg = PRESETS[mode][0]; msgInput.value = state.msg; }
+        if (mode === "birthday" && state.template === "party") state.template = "classic";
+        renderTemplates();
         renderSwatches();
         renderChips();
         refreshTemplateThumbs();
@@ -2746,7 +2748,7 @@
       } catch (e) { fromLink = null; }
       if (fromLink) {
         state.mode = fromLink.mode;
-        state.template = fromLink.template;
+        state.template = (fromLink.mode === "birthday" && fromLink.template === "party") ? "classic" : fromLink.template;
         state.style = fromLink.style;
         state.to = fromLink.to;
         state.from = fromLink.from;
