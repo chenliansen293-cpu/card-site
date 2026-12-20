@@ -323,7 +323,7 @@
           <button class="link-btn preview-only" id="previewBackBtn" type="button">返回编辑</button>
         </div>
         <div class="template-picker">
-          <div class="picker-label"><b>选一种形式</b><span>9 款，封面和内页都不一样</span></div>
+          <div class="picker-label"><b>选一种形式</b><span>10 款，封面和内页都不一样</span></div>
           <div class="templates" id="templates" role="group" aria-label="选择贺卡形式"></div>
         </div>
       </section>
@@ -331,7 +331,7 @@
       <section class="editor-col" aria-label="编辑贺卡">
         <span class="mono">FOR SOMEONE YOU LIKE</span>
         <h1 id="headline">给 TA 准备一份<br />圣诞惊喜</h1>
-        <p class="lede">9 种形式任选：经典翻页、信封、拍立得、海报、水晶球、礼盒，还有深色金边的典藏款松林金、酒红夜、雪松金。封面点开是祝福，生成专属链接发给 TA，对方点开直接看贺卡；也可以存成动图发，动图里也会自己翻开。圣诞、生日都能做，生日还能加上日期和年龄。</p>
+        <p class="lede">10 种形式任选：经典翻页、信封、拍立得、海报、水晶球、礼盒，还有深色金边的典藏款松林金、酒红夜、雪松金。封面点开是祝福，生成专属链接发给 TA，对方点开直接看贺卡；也可以存成动图发，动图里也会自己翻开。圣诞、生日都能做，生日还能加上日期和年龄。</p>
 
         <div class="panel">
           <div class="group">
@@ -1881,6 +1881,109 @@
         drawSender(p, 1272, v.gold, true);
       }
 
+
+      /* ---------- template 10: Christmas party pattern ---------- */
+      function partySnowflake(x, y, r, rot) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+        ctx.strokeStyle = "#fff3d6"; ctx.lineWidth = Math.max(3, r * .16); ctx.lineCap = "round";
+        for (var a = 0; a < 6; a++) { ctx.save(); ctx.rotate(a * Math.PI / 3);
+          ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-r);
+          ctx.moveTo(0,-r*.55); ctx.lineTo(-r*.34,-r*.84);
+          ctx.moveTo(0,-r*.55); ctx.lineTo(r*.34,-r*.84); ctx.stroke(); ctx.restore(); }
+        ctx.restore();
+      }
+      function partySanta(x, y, s) {
+        ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+        ctx.fillStyle="#fff6e8"; ctx.beginPath(); ctx.ellipse(0,18,58,48,0,0,6.29); ctx.fill();
+        ctx.fillStyle="#ffd9bd"; ctx.beginPath(); ctx.ellipse(0,-8,42,36,0,0,6.29); ctx.fill();
+        ctx.fillStyle="#d64541"; ctx.beginPath(); ctx.moveTo(-48,-28); ctx.quadraticCurveTo(-20,-86,38,-72); ctx.quadraticCurveTo(58,-48,48,-28); ctx.closePath(); ctx.fill();
+        ctx.fillStyle="#fff6e8"; rr(-52,-38,104,24,12); ctx.fill();
+        ctx.beginPath(); ctx.arc(48,-66,15,0,6.29); ctx.fill();
+        ctx.fillStyle="#263238"; [-16,16].forEach(function(dx){ctx.beginPath();ctx.arc(dx,-12,5,0,6.29);ctx.fill();});
+        ctx.fillStyle="#e05a4e"; ctx.beginPath(); ctx.arc(0,2,9,0,6.29); ctx.fill();
+        ctx.strokeStyle="#8a4b3a"; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(0,12,16,.15*Math.PI,.85*Math.PI); ctx.stroke();
+        ctx.restore();
+      }
+      function partyReindeer(x, y, s) {
+        ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+        ctx.strokeStyle="#4a2c20"; ctx.lineWidth=9; ctx.lineCap="round";
+        [-1,1].forEach(function(d){ctx.beginPath();ctx.moveTo(d*24,-38);ctx.lineTo(d*52,-82);ctx.moveTo(d*40,-62);ctx.lineTo(d*68,-70);ctx.stroke();});
+        ctx.fillStyle="#c98a5a"; ctx.beginPath(); ctx.ellipse(0,0,52,58,0,0,6.29); ctx.fill();
+        ctx.fillStyle="#263238"; [-18,18].forEach(function(dx){ctx.beginPath();ctx.arc(dx,-14,6,0,6.29);ctx.fill();});
+        ctx.fillStyle="#d64541"; ctx.beginPath(); ctx.arc(0,10,13,0,6.29); ctx.fill();
+        ctx.strokeStyle="#6b3a26"; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(0,22,20,.15*Math.PI,.85*Math.PI); ctx.stroke();
+        ctx.restore();
+      }
+      function partySnowman(x, y, s) {
+        ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+        ctx.fillStyle="#fff6e8"; ctx.beginPath(); ctx.arc(0,34,48,0,6.29); ctx.fill();
+        ctx.beginPath(); ctx.arc(0,-28,36,0,6.29); ctx.fill();
+        ctx.fillStyle="#263238"; rr(-34,-86,68,16,6); ctx.fill(); rr(-24,-122,48,42,7); ctx.fill();
+        [-12,12].forEach(function(dx){ctx.beginPath();ctx.arc(dx,-36,4.5,0,6.29);ctx.fill();});
+        ctx.fillStyle="#f28c28"; ctx.beginPath(); ctx.moveTo(0,-28); ctx.lineTo(34,-20); ctx.lineTo(0,-14); ctx.closePath(); ctx.fill();
+        ctx.fillStyle="#d64541"; rr(-34,-2,68,18,9); ctx.fill();
+        ctx.fillStyle="#263238"; [28,52].forEach(function(dy){ctx.beginPath();ctx.arc(0,dy,5,0,6.29);ctx.fill();});
+        ctx.restore();
+      }
+      function partyPattern(ph) {
+        ctx.fillStyle = "#c1272d"; ctx.fillRect(0,0,W,H);
+        var rnd = mulberry(1225), i;
+        for (i=0;i<70;i++){ ctx.globalAlpha=.5+rnd()*.5;
+          ctx.fillStyle=["#ffd166","#fff3d6","#2e7d52"][i%3];
+          ctx.beginPath(); ctx.arc(rnd()*W,rnd()*H,4+rnd()*7,0,6.29); ctx.fill(); }
+        ctx.globalAlpha=1;
+        var bob = Math.sin(ph*Math.PI*2)*8;
+        partySanta(170,190+bob,1.05); partyReindeer(850,300-bob,.95);
+        partySnowman(855,690+bob,.92); partySnowman(165,760-bob,.85);
+        partySanta(850,1120+bob,.95); partyReindeer(175,1210-bob,.88);
+        gift(330,330,110,88,"#2e7d52","#ffd166",0); gift(720,520,100,80,"#3a7bd5","#263238",0);
+        gift(300,1010,104,84,"#f2c14e","#d64541",0); gift(700,1260,96,76,"#2e7d52","#ffd166",0);
+        candyCane(610,190,.72,.35,ph,"#ffffff"); candyCane(390,610,.66,-.3,ph,"#ffffff");
+        candyCane(650,920,.7,.3,ph,"#ffffff"); candyCane(360,1320,.62,-.35,ph,"#ffffff");
+        [[520,300,42],[150,500,36],[900,940,40],[520,1120,38],[880,90,34]].forEach(function(f,i){
+          partySnowflake(f[0],f[1]+Math.sin(ph*Math.PI*2+i)*10,f[2],ph*Math.PI*2*(i%2? -1:1)+i); });
+        ctx.fillStyle="#ffd166";
+        [[90,90],[960,470],[90,980],[960,1330],[540,760]].forEach(function(st,i){ star(st[0],st[1],26,ph*2+i); ctx.fill(); });
+      }
+      function drawPartyCover(ph) {
+        partyPattern(ph);
+        ctx.fillStyle="rgba(20,24,29,.18)"; rr(150,438,W-300,520,42); ctx.fill();
+        ctx.fillStyle="#fff6e8"; rr(138,424,W-276,520,42); ctx.fill();
+        ctx.strokeStyle="#ffd166"; ctx.lineWidth=5; ctx.setLineDash([14,10]); rr(166,452,W-332,464,32); ctx.stroke(); ctx.setLineDash([]);
+        ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillStyle="#c1272d"; ctx.font="700 44px "+F_LATIN;
+        ctx.fillText(state.mode==="christmas"?"MERRY CHRISTMAS":"HAPPY BIRTHDAY",W/2,540);
+        ctx.fillStyle="#263238"; ctx.font="400 92px "+F_DISPLAY;
+        ctx.fillText(state.to?"给 "+state.to:"给你",W/2,668);
+        ctx.fillStyle="#7a5a36"; ctx.font="400 40px "+F_HAND;
+        ctx.fillText(state.mode==="christmas"?"有一份圣诞惊喜":"有一份生日惊喜",W/2,782);
+        ctx.globalAlpha=.6+.4*Math.sin(ph*Math.PI*4);
+        ctx.fillStyle="#c1272d"; ctx.font="400 38px "+F_DISPLAY;
+        ctx.fillText("点一下，翻开看看",W/2,874); ctx.globalAlpha=1;
+        drawFalling(PALETTES[state.mode][state.style],ph);
+      }
+      function drawPartyInside(ph) {
+        partyPattern(ph);
+        ctx.fillStyle="rgba(20,24,29,.18)"; rr(118,208,W-236,1060,42); ctx.fill();
+        ctx.fillStyle="#fff6e8"; rr(106,194,W-212,1060,42); ctx.fill();
+        ctx.strokeStyle="#ffd166"; ctx.lineWidth=5; ctx.setLineDash([14,10]); rr(134,222,W-268,1004,32); ctx.stroke(); ctx.setLineDash([]);
+        ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillStyle="#c1272d"; ctx.font="700 40px "+F_LATIN;
+        ctx.fillText(state.mode==="christmas"?"MERRY CHRISTMAS":"HAPPY BIRTHDAY",W/2,300);
+        ctx.fillStyle="#263238"; ctx.font="400 72px "+F_DISPLAY;
+        ctx.fillText(state.to?"给 "+state.to:"给你",W/2,398);
+        var msgY=620;
+        if (state.photo) { drawPhotoFill(290,470,500,360,28); msgY=930; }
+        else if (state.mode==="christmas") { partySanta(W/2-150,610,1.15); partyReindeer(W/2+160,610,1.05); msgY=820; }
+        else { drawCakeScene(PALETTES[state.mode][state.style],ph); msgY=930; }
+        var size=43,lines=[];
+        while(size>=32){ctx.font="400 "+size+"px "+F_HAND;lines=wrapLines(state.msg||"",700);if(lines.length<=3)break;size-=3;}
+        ctx.fillStyle="#3c4450";
+        lines.slice(0,4).forEach(function(line,idx){ctx.fillText(line,W/2,msgY+idx*size*1.55);});
+        if(state.from){ctx.fillStyle="#c1272d";ctx.font="400 40px "+F_HAND;ctx.fillText("— "+state.from,W/2,1160);}
+        drawFalling(PALETTES[state.mode][state.style],ph);
+      }
+
       var TEMPLATE_DRAW = {
         classic: { cover: drawClassicCover, inside: drawClassicInside },
         envelope: { cover: drawEnvelopeCover, inside: drawEnvelopeInside },
@@ -1890,7 +1993,8 @@
         gift: { cover: drawGiftCover, inside: drawGiftInside },
         "noir-pine": { cover: function (ph) { drawNoirCover(ph, 0); }, inside: function (ph) { drawNoirInside(ph, 0); } },
         "noir-wine": { cover: function (ph) { drawNoirCover(ph, 1); }, inside: function (ph) { drawNoirInside(ph, 1); } },
-        "noir-ice": { cover: function (ph) { drawNoirCover(ph, 2); }, inside: function (ph) { drawNoirInside(ph, 2); } }
+        "noir-ice": { cover: function (ph) { drawNoirCover(ph, 2); }, inside: function (ph) { drawNoirInside(ph, 2); } },
+        party: { cover: drawPartyCover, inside: drawPartyInside }
       };
       function drawCover(ph) { (TEMPLATE_DRAW[state.template] || TEMPLATE_DRAW.classic).cover(ph); }
       function drawInside(ph) { (TEMPLATE_DRAW[state.template] || TEMPLATE_DRAW.classic).inside(ph); }
@@ -2299,7 +2403,7 @@
          message is just "p<index>" and the default preset, empty fields
          and trailing defaults are omitted entirely. A typical card (names
          + preset blessing) codes to about twenty characters. */
-      var TEMPLATE_IDS = ["classic", "envelope", "polaroid", "poster", "globe", "gift", "noir-pine", "noir-wine", "noir-ice"];
+      var TEMPLATE_IDS = ["classic", "envelope", "polaroid", "poster", "globe", "gift", "noir-pine", "noir-wine", "noir-ice", "party"];
       function encText(text) {
         if (!text) return "";
         var bytes = new TextEncoder().encode(text);
@@ -2333,7 +2437,7 @@
         return parts.join(".");
       }
       function decodeCard(code) {
-        var m = /^([cb])([0-8])([0-2])(\..*)?$/.exec(code || "");
+        var m = /^([cb])([0-9])([0-2])(\..*)?$/.exec(code || "");
         if (m) {
           var mode = m[1] === "b" ? "birthday" : "christmas";
           var parts = code.split(".");
@@ -2494,7 +2598,8 @@
         { id: "gift", name: "礼盒", desc: "拆礼物惊喜" },
         { id: "noir-pine", name: "松林金", desc: "深绿金边典藏", fixed: true },
         { id: "noir-wine", name: "酒红夜", desc: "酒红金边典藏", fixed: true },
-        { id: "noir-ice", name: "雪松金", desc: "冰绿金边典藏", fixed: true }
+        { id: "noir-ice", name: "雪松金", desc: "冰绿金边典藏", fixed: true },
+        { id: "party", name: "圣诞派对", desc: "红底卡通图案", fixed: true }
       ];
       var templateBox = document.getElementById("templates");
       function renderTemplates() {
