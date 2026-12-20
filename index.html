@@ -323,7 +323,7 @@
           <button class="link-btn preview-only" id="previewBackBtn" type="button">返回编辑</button>
         </div>
         <div class="template-picker">
-          <div class="picker-label"><b>选一种形式</b><span>10 款，封面和内页都不一样</span></div>
+          <div class="picker-label"><b>选一种形式</b><span>11 款，封面和内页都不一样</span></div>
           <div class="templates" id="templates" role="group" aria-label="选择贺卡形式"></div>
         </div>
       </section>
@@ -331,7 +331,7 @@
       <section class="editor-col" aria-label="编辑贺卡">
         <span class="mono">FOR SOMEONE YOU LIKE</span>
         <h1 id="headline">给 TA 准备一份<br />圣诞惊喜</h1>
-        <p class="lede">10 种形式任选：经典翻页、信封、拍立得、海报、水晶球、礼盒，还有深色金边的典藏款松林金、酒红夜、雪松金。封面点开是祝福，生成专属链接发给 TA，对方点开直接看贺卡；也可以存成动图发，动图里也会自己翻开。圣诞、生日都能做，生日还能加上日期和年龄。</p>
+        <p class="lede">11 种形式任选：经典翻页、信封、拍立得、海报、水晶球、礼盒，还有深色金边的典藏款松林金、酒红夜、雪松金。封面点开是祝福，生成专属链接发给 TA，对方点开直接看贺卡；也可以存成动图发，动图里也会自己翻开。圣诞、生日都能做，生日还能加上日期和年龄。</p>
 
         <div class="panel">
           <div class="group">
@@ -1984,6 +1984,98 @@
         drawFalling(PALETTES[state.mode][state.style],ph);
       }
 
+
+      /* ---------- template 11: snowy tree (Christmas only) ---------- */
+      function snowTreeScene(ph) {
+        var g=ctx.createLinearGradient(0,0,0,H);
+        g.addColorStop(0,"#7fa3b5"); g.addColorStop(.55,"#5f879c"); g.addColorStop(1,"#496f84");
+        ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+        var rnd=mulberry(2512),i;
+        for(i=0;i<900;i++){ctx.globalAlpha=.05+rnd()*.12;ctx.fillStyle=rnd()>.5?"#ffffff":"#33566b";
+          ctx.beginPath();ctx.arc(rnd()*W,rnd()*H,1+rnd()*3,0,6.29);ctx.fill();}
+        ctx.globalAlpha=1;
+        /* glowing star */
+        var pulse=1+.12*Math.sin(ph*Math.PI*4);
+        var glow=ctx.createRadialGradient(W/2,150,10,W/2,150,330*pulse);
+        glow.addColorStop(0,"rgba(255,236,170,.95)");glow.addColorStop(.25,"rgba(255,220,140,.42)");glow.addColorStop(1,"rgba(255,220,140,0)");
+        ctx.fillStyle=glow;ctx.fillRect(0,0,W,560);
+        ctx.fillStyle="#ffe9a8"; sparkle(W/2,150,150*pulse); ctx.fill();
+        ctx.fillStyle="#fff7d6"; sparkle(W/2,150,72*pulse); ctx.fill();
+        [[150,300,30],[900,250,36],[210,560,26],[880,620,30],[120,850,24],[940,900,28]].forEach(function(f,idx){
+          partySnowflake(f[0],f[1]+Math.sin(ph*Math.PI*2+idx)*8,f[2],ph*Math.PI*2+idx);});
+        /* layered snowy branches */
+        var layers=[{y:250,w:250},{y:360,w:380},{y:490,w:520},{y:640,w:660},{y:800,w:800},{y:970,w:920}];
+        layers.forEach(function(L,idx){
+          var cx=W/2, sway=Math.sin(ph*Math.PI*2+idx)*4;
+          ctx.fillStyle=idx%2?"#24483a":"#2c5545";
+          ctx.beginPath();ctx.moveTo(cx+sway,L.y-120);
+          ctx.quadraticCurveTo(cx+L.w*.58,L.y+40,cx+L.w/2,L.y+120);
+          for(var n=1;n<=7;n++){var x=cx+L.w/2-(n/7)*L.w;
+            ctx.quadraticCurveTo(x+L.w/14,L.y+168,x,L.y+120);}
+          ctx.quadraticCurveTo(cx-L.w*.58,L.y+40,cx+sway,L.y-120);ctx.fill();
+          /* thick snow on top of each layer */
+          ctx.fillStyle="rgba(248,251,252,.96)";
+          ctx.beginPath();ctx.moveTo(cx+sway,L.y-104);
+          ctx.quadraticCurveTo(cx+L.w*.5,L.y+6,cx+L.w*.44,L.y+74);
+          for(var m=1;m<=6;m++){var x2=cx+L.w*.44-(m/6)*L.w*.88;
+            ctx.quadraticCurveTo(x2+L.w*.07,L.y+118,x2,L.y+74);}
+          ctx.quadraticCurveTo(cx-L.w*.5,L.y+6,cx+sway,L.y-104);ctx.fill();
+          ctx.fillStyle="rgba(190,214,228,.55)";
+          ctx.beginPath();ctx.ellipse(cx-L.w*.18,L.y+58,L.w*.22,26,-.18,0,6.29);ctx.fill();
+          ctx.beginPath();ctx.ellipse(cx+L.w*.2,L.y+66,L.w*.2,24,.15,0,6.29);ctx.fill();
+        });
+        /* trunk + roots in snow */
+        ctx.fillStyle="#5d3d28"; rr(W/2-26,1110,52,110,10); ctx.fill();
+        ctx.strokeStyle="#5d3d28";ctx.lineWidth=15;ctx.lineCap="round";
+        [[-110,42],[-55,56],[55,56],[110,42]].forEach(function(r){
+          ctx.beginPath();ctx.moveTo(W/2,1190);ctx.quadraticCurveTo(W/2+r[0]*.55,1190+r[1]*.4,W/2+r[0],1190+r[1]);ctx.stroke();});
+        /* glass ornaments */
+        var cols=["#c1272d","#d98a3d","#7fb6c9","#e3b34e","#bcd9e2","#315f8f"];
+        var orn=[[430,430],[650,455],[360,610],[720,630],[540,700],[300,820],[790,850],[450,930],[660,960],[250,1040],[830,1060],[540,1120]];
+        orn.forEach(function(o,idx){
+          var tw=.75+.25*Math.sin(ph*Math.PI*4+idx*1.6);
+          ctx.strokeStyle="rgba(90,64,32,.8)";ctx.lineWidth=3;
+          ctx.beginPath();ctx.moveTo(o[0],o[1]-48);ctx.lineTo(o[0],o[1]-24);ctx.stroke();
+          ctx.fillStyle="#c9a24b";rr(o[0]-9,o[1]-30,18,16,4);ctx.fill();
+          ctx.globalAlpha=tw;ctx.fillStyle=cols[idx%cols.length];
+          ctx.beginPath();ctx.arc(o[0],o[1],30+(idx%3)*5,0,6.29);ctx.fill();
+          ctx.globalAlpha=.75;ctx.fillStyle="#ffffff";
+          ctx.beginPath();ctx.ellipse(o[0]-11,o[1]-12,8,13,-.5,0,6.29);ctx.fill();ctx.globalAlpha=1;
+        });
+        /* snow ground */
+        ctx.fillStyle="#f4f8fa";ctx.beginPath();ctx.moveTo(0,1240);
+        ctx.quadraticCurveTo(240,1170,520,1230);ctx.quadraticCurveTo(820,1290,W,1220);
+        ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+        ctx.fillStyle="rgba(150,180,205,.45)";
+        [[180,1330,180,34],[620,1380,240,40],[900,1310,150,30]].forEach(function(e){
+          ctx.beginPath();ctx.ellipse(e[0],e[1],e[2],e[3],0,0,6.29);ctx.fill();});
+      }
+      function drawSnowTreeCover(ph) {
+        snowTreeScene(ph);
+        ctx.textAlign="center";ctx.textBaseline="middle";
+        ctx.fillStyle="rgba(38,62,80,.55)";rr(190,1058,W-380,210,36);ctx.fill();
+        ctx.fillStyle="#fff6e8";ctx.font="700 40px "+F_LATIN;
+        ctx.fillText("MERRY CHRISTMAS",W/2,1118);
+        ctx.font="400 68px "+F_DISPLAY;
+        ctx.fillText(state.to?"给 "+state.to:"给你",W/2,1196);
+        drawFalling(PALETTES.christmas[state.style],ph);
+      }
+      function drawSnowTreeInside(ph) {
+        snowTreeScene(ph);
+        ctx.fillStyle="rgba(255,248,234,.94)";rr(130,760,W-260,560,40);ctx.fill();
+        ctx.strokeStyle="#d9b36c";ctx.lineWidth=4;ctx.setLineDash([13,10]);rr(156,786,W-312,508,30);ctx.stroke();ctx.setLineDash([]);
+        ctx.textAlign="center";ctx.textBaseline="middle";
+        ctx.fillStyle="#31566b";ctx.font="700 38px "+F_LATIN;ctx.fillText("MERRY CHRISTMAS",W/2,850);
+        ctx.fillStyle="#263238";ctx.font="400 66px "+F_DISPLAY;
+        ctx.fillText(state.to?"给 "+state.to:"给你",W/2,938);
+        var size=42,lines=[];
+        while(size>=32){ctx.font="400 "+size+"px "+F_HAND;lines=wrapLines(state.msg||"",680);if(lines.length<=3)break;size-=3;}
+        ctx.fillStyle="#3c4450";
+        lines.slice(0,4).forEach(function(line,idx){ctx.fillText(line,W/2,1046+idx*size*1.5);});
+        if(state.from){ctx.fillStyle="#31566b";ctx.font="400 40px "+F_HAND;ctx.fillText("— "+state.from,W/2,1248);}
+        drawFalling(PALETTES.christmas[state.style],ph);
+      }
+
       var TEMPLATE_DRAW = {
         classic: { cover: drawClassicCover, inside: drawClassicInside },
         envelope: { cover: drawEnvelopeCover, inside: drawEnvelopeInside },
@@ -1994,7 +2086,8 @@
         "noir-pine": { cover: function (ph) { drawNoirCover(ph, 0); }, inside: function (ph) { drawNoirInside(ph, 0); } },
         "noir-wine": { cover: function (ph) { drawNoirCover(ph, 1); }, inside: function (ph) { drawNoirInside(ph, 1); } },
         "noir-ice": { cover: function (ph) { drawNoirCover(ph, 2); }, inside: function (ph) { drawNoirInside(ph, 2); } },
-        party: { cover: drawPartyCover, inside: drawPartyInside }
+        party: { cover: drawPartyCover, inside: drawPartyInside },
+        snowtree: { cover: drawSnowTreeCover, inside: drawSnowTreeInside }
       };
       function drawCover(ph) { (TEMPLATE_DRAW[state.template] || TEMPLATE_DRAW.classic).cover(ph); }
       function drawInside(ph) { (TEMPLATE_DRAW[state.template] || TEMPLATE_DRAW.classic).inside(ph); }
@@ -2403,7 +2496,7 @@
          message is just "p<index>" and the default preset, empty fields
          and trailing defaults are omitted entirely. A typical card (names
          + preset blessing) codes to about twenty characters. */
-      var TEMPLATE_IDS = ["classic", "envelope", "polaroid", "poster", "globe", "gift", "noir-pine", "noir-wine", "noir-ice", "party"];
+      var TEMPLATE_IDS = ["classic", "envelope", "polaroid", "poster", "globe", "gift", "noir-pine", "noir-wine", "noir-ice", "party", "snowtree"];
       function encText(text) {
         if (!text) return "";
         var bytes = new TextEncoder().encode(text);
@@ -2424,7 +2517,7 @@
       }
       function encodeCard() {
         var tpl = TEMPLATE_IDS.indexOf(state.template);
-        var head = (state.mode === "birthday" ? "b" : "c") + (tpl === -1 ? 0 : tpl) + state.style;
+        var head = (state.mode === "birthday" ? "b" : "c") + (tpl === -1 ? "0" : tpl > 9 ? String.fromCharCode(87 + tpl) : tpl) + state.style;
         var presetIdx = PRESETS[state.mode].indexOf(state.msg);
         var msgPart = presetIdx === 0 ? "" : presetIdx > 0 ? "p" + presetIdx : "~" + encText(state.msg);
         var parts = [head, encText(state.to), encText(state.from), msgPart];
@@ -2437,7 +2530,7 @@
         return parts.join(".");
       }
       function decodeCard(code) {
-        var m = /^([cb])([0-9])([0-2])(\..*)?$/.exec(code || "");
+        var m = /^([cb])([0-9a-z])([0-2])(\..*)?$/.exec(code || "");
         if (m) {
           var mode = m[1] === "b" ? "birthday" : "christmas";
           var parts = code.split(".");
@@ -2448,7 +2541,7 @@
           var datePart = parts[5] || "";
           return {
             mode: mode,
-            template: TEMPLATE_IDS[Number(m[2])],
+            template: TEMPLATE_IDS[/[a-z]/.test(m[2]) ? m[2].charCodeAt(0) - 87 : Number(m[2])],
             style: Number(m[3]),
             to: decText(parts[1]).slice(0, 12),
             from: decText(parts[2]).slice(0, 12),
@@ -2599,12 +2692,13 @@
         { id: "noir-pine", name: "松林金", desc: "深绿金边典藏", fixed: true },
         { id: "noir-wine", name: "酒红夜", desc: "酒红金边典藏", fixed: true },
         { id: "noir-ice", name: "雪松金", desc: "冰绿金边典藏", fixed: true },
-        { id: "party", name: "圣诞派对", desc: "红底卡通图案", fixed: true }
+        { id: "party", name: "圣诞派对", desc: "红底卡通图案", fixed: true },
+        { id: "snowtree", name: "雪夜圣诞树", desc: "油画感雪树", fixed: true }
       ];
       var templateBox = document.getElementById("templates");
       function renderTemplates() {
         templateBox.innerHTML = "";
-        TEMPLATES.filter(function (t) { return !(state.mode === "birthday" && t.id === "party"); }).forEach(function (t) {
+        TEMPLATES.filter(function (t) { return !(state.mode === "birthday" && (t.id === "party" || t.id === "snowtree")); }).forEach(function (t) {
           var b = document.createElement("button");
           b.type = "button";
           b.className = "template-btn";
@@ -2657,7 +2751,7 @@
         document.getElementById("modeBirthday").setAttribute("aria-pressed", mode === "birthday" ? "true" : "false");
         document.getElementById("headline").innerHTML = mode === "christmas" ? "给 TA 准备一份<br />圣诞惊喜" : "给 TA 准备一份<br />生日惊喜";
         if (wasPreset) { state.msg = PRESETS[mode][0]; msgInput.value = state.msg; }
-        if (mode === "birthday" && state.template === "party") state.template = "classic";
+        if (mode === "birthday" && (state.template === "party" || state.template === "snowtree")) state.template = "classic";
         renderTemplates();
         renderSwatches();
         renderChips();
@@ -2748,7 +2842,7 @@
       } catch (e) { fromLink = null; }
       if (fromLink) {
         state.mode = fromLink.mode;
-        state.template = (fromLink.mode === "birthday" && fromLink.template === "party") ? "classic" : fromLink.template;
+        state.template = (fromLink.mode === "birthday" && (fromLink.template === "party" || fromLink.template === "snowtree")) ? "classic" : fromLink.template;
         state.style = fromLink.style;
         state.to = fromLink.to;
         state.from = fromLink.from;
