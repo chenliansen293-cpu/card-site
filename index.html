@@ -415,7 +415,7 @@
 
           <div class="group">
             <span class="label">星钻圣诞树（赠送）</span>
-            <a class="btn-link" href="tree/" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">打开星钻圣诞树 ✦</a>
+            <a class="btn-link" href="https://htmlpreview.github.io/?https://github.com/chenliansen293-cpu/card-site/blob/main/tree/index.html" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">打开星钻圣诞树 ✦</a>
             <p class="date-hint">买贺卡赠送一棵可以写名字和祝福的粒子星钻圣诞树，点开填好信息，用同一个兑换码生成专属链接发给 TA。</p>
           </div>
 
@@ -2581,9 +2581,9 @@
          hands the recipient an "unauthorized" page. Always build from the
          fixed public address instead, wherever the card was edited, with
          the card code in a single ?c= parameter. */
-      var PUBLIC_CARD_URL = "https://chenliansen293-cpu.github.io/card-site/";
+      var PUBLIC_CARD_URL = "https://htmlpreview.github.io/?https://github.com/chenliansen293-cpu/card-site/blob/main/index.html";
       function buildCardLink() {
-        return PUBLIC_CARD_URL + "?c=" + encodeCard();
+        return PUBLIC_CARD_URL + "#c=" + encodeCard();
       }
       function copyText(text, okText) {
         function fallback() {
